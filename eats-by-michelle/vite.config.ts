@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Eats by Michelle - Private Chef Halifax',
+        name: 'Eats by Michelle - Home Cook Halifax',
         short_name: 'Eats by Michelle',
-        description: 'Premium private chef services in Halifax. Chef-quality meals for your week, events, and special moments.',
+        description: 'Premium home cooking services in Halifax. Chef-quality meals for your week, events, and special moments.',
         theme_color: '#1c1917',
         background_color: '#faf8f5',
         display: 'standalone',

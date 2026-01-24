@@ -51,10 +51,13 @@ const stories: StoryCardProps[] = [
 export default function StoryCarousel({ images }: { images: string[] }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ 
     loop: true, 
-    align: 'start',
-    skipSnaps: false
+    align: 'center',
+    skipSnaps: false,
+    dragFree: false
   });
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(false);
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
@@ -67,14 +70,18 @@ export default function StoryCarousel({ images }: { images: string[] }) {
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
     setSelectedIndex(emblaApi.selectedScrollSnap());
+    setCanScrollPrev(emblaApi.canScrollPrev());
+    setCanScrollNext(emblaApi.canScrollNext());
   }, [emblaApi]);
 
   useEffect(() => {
     if (!emblaApi) return;
     onSelect();
     emblaApi.on('select', onSelect);
+    emblaApi.on('reInit', onSelect);
     return () => {
       emblaApi.off('select', onSelect);
+      emblaApi.off('reInit', onSelect);
     };
   }, [emblaApi, onSelect]);
 
@@ -85,7 +92,11 @@ export default function StoryCarousel({ images }: { images: string[] }) {
   }));
 
   return (
-    <div className="relative">
+    <div className="relative group/carousel">
+      {/* Edge Fade Masks */}
+      <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-[#faf8f5] to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-[#faf8f5] to-transparent z-10 pointer-events-none" />
+      
       <div className="overflow-hidden" ref={emblaRef}>
         <div className="flex gap-4 sm:gap-6">
           {storiesWithImages.map((story, idx) => (
@@ -98,8 +109,9 @@ export default function StoryCarousel({ images }: { images: string[] }) {
               transition={{ delay: idx * 0.1 }}
             >
               <motion.div
-                className="group relative overflow-hidden rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all cursor-grab active:cursor-grabbing"
+                className="group relative overflow-hidden rounded-3xl bg-white shadow-xl hover:shadow-2xl transition-all cursor-grab active:cursor-grabbing select-none"
                 whileHover={{ y: -12 }}
+                whileTap={{ scale: 0.98 }}
               >
                 {/* Image */}
                 <div className="relative h-[400px] sm:h-[450px] overflow-hidden">
@@ -107,30 +119,8 @@ export default function StoryCarousel({ images }: { images: string[] }) {
                     src={story.image}
                     alt={story.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    draggable={false}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                  
-                  {/* Content overlay */}
-                  <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8">
-                    <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white mb-2">
-                      {story.title}
-                    </h3>
-                    <p className="text-white/90 text-base sm:text-lg mb-4 font-light">
-                      {story.description}
-                    </p>
-                    
-                    {/* Tags */}
-                    <div className="flex gap-2 flex-wrap">
-                      {story.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-xs font-medium rounded-full border border-white/30"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
                 </div>
               </motion.div>
             </motion.div>
@@ -154,27 +144,35 @@ export default function StoryCarousel({ images }: { images: string[] }) {
         ))}
       </div>
 
-      {/* Arrow Navigation (hidden on mobile) */}
-      <div className="hidden md:block">
-        <button
-          onClick={scrollPrev}
-          className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 w-12 h-12 rounded-full bg-white shadow-xl hover:shadow-2xl flex items-center justify-center text-neutral-900 hover:bg-neutral-50 transition-all"
-          aria-label="Previous slide"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-        <button
-          onClick={scrollNext}
-          className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 w-12 h-12 rounded-full bg-white shadow-xl hover:shadow-2xl flex items-center justify-center text-neutral-900 hover:bg-neutral-50 transition-all"
-          aria-label="Next slide"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
+      {/* Arrow Navigation - Premium overlay style */}
+      <motion.button
+        onClick={scrollPrev}
+        className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm shadow-xl flex items-center justify-center text-neutral-900 transition-all z-20 hover:bg-white hover:scale-110"
+        initial={{ opacity: 0 }}
+        whileHover={{ opacity: 1 }}
+        animate={{ opacity: canScrollPrev ? 0.7 : 0.3 }}
+        whileTap={{ scale: 0.9 }}
+        disabled={!canScrollPrev && !emblaApi?.canScrollPrev()}
+        aria-label="Previous slide"
+      >
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+        </svg>
+      </motion.button>
+      <motion.button
+        onClick={scrollNext}
+        className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/90 backdrop-blur-sm shadow-xl flex items-center justify-center text-neutral-900 transition-all z-20 hover:bg-white hover:scale-110"
+        initial={{ opacity: 0 }}
+        whileHover={{ opacity: 1 }}
+        animate={{ opacity: canScrollNext ? 0.7 : 0.3 }}
+        whileTap={{ scale: 0.9 }}
+        disabled={!canScrollNext && !emblaApi?.canScrollNext()}
+        aria-label="Next slide"
+      >
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+        </svg>
+      </motion.button>
     </div>
   );
 }

@@ -5,6 +5,9 @@ export default function MobileCTA() {
   return (
     <motion.div 
       className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-neutral-200 shadow-2xl"
+      style={{
+        paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))'
+      }}
       initial={{ y: 100 }}
       animate={{ y: 0 }}
       transition={{ delay: 1, type: "spring", stiffness: 100 }}

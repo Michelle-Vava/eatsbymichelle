@@ -66,7 +66,24 @@ export default function Booking() {
           <div className="border-t border-neutral-200 pt-8">
             <p className="text-center text-neutral-600 mb-4">Ready to book?</p>
             <div className="flex flex-col items-center gap-3">
-              <a href="tel:9023188172" className="text-lg font-medium text-neutral-900 hover:text-neutral-600 transition-colors">
+              <a 
+                href="tel:9023188172" 
+                className="text-lg font-medium text-neutral-900 hover:text-orange-600 transition-colors cursor-pointer"
+                onClick={(e) => {
+                  // On desktop, copy to clipboard
+                  if (window.innerWidth >= 768) {
+                    e.preventDefault();
+                    navigator.clipboard.writeText('902-318-8172');
+                    // Optional: show a tooltip
+                    const el = e.currentTarget;
+                    const original = el.textContent;
+                    el.textContent = 'Copied!';
+                    setTimeout(() => {
+                      el.textContent = original;
+                    }, 1500);
+                  }
+                }}
+              >
                 902-318-8172
               </a>
               <a href="https://instagram.com/eats.bymichelle" target="_blank" rel="noopener noreferrer" className="text-neutral-600 hover:text-neutral-900 transition-colors">
