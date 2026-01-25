@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Users, Calendar, Sparkles, Truck, Package, ChevronLeft, ChevronRight, Check } from 'lucide-react';
+import Toast from '../ui/Toast';
 
 export default function EstimatorWizard() {
   const [currentStep, setCurrentStep] = useState(1);
@@ -15,6 +16,7 @@ export default function EstimatorWizard() {
     spiceLoverPack: false,
     packagingUpgrade: false,
   });
+  const [showToast, setShowToast] = useState(false);
 
   const totalSteps = 6;
 
@@ -120,7 +122,7 @@ Balance: $${getBalance()}
 📸 Instagram: @eats.bymichelle`;
 
     navigator.clipboard.writeText(estimate);
-    alert('✅ Estimate copied to clipboard!');
+    setShowToast(true);
   };
 
   return (
@@ -162,7 +164,7 @@ Balance: $${getBalance()}
         </div>
 
         {/* Wizard Steps */}
-        <div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-neutral-100 min-h-[500px] flex flex-col">
+        <div className="bg-white rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12 border border-neutral-100 min-h-[400px] sm:min-h-[500px] flex flex-col">
           <AnimatePresence mode="wait">
             {/* Step 1: People */}
             {currentStep === 1 && (
@@ -181,7 +183,7 @@ Balance: $${getBalance()}
                     <h3 className="text-2xl font-bold text-neutral-900">How many people are you feeding?</h3>
                   </div>
                   
-                  <div className="grid grid-cols-3 gap-4 mt-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
                     {[
                       { value: 1, label: '1 person', emoji: '🧑' },
                       { value: 2, label: '2 people', emoji: '👥' },
@@ -505,27 +507,25 @@ Balance: $${getBalance()}
                     {[
                       { key: 'deliveryDropOff' as const, label: 'Delivery Drop-Off', price: '+$15', desc: 'Right to your door', icon: '🚚' },
                       { key: 'extraProtein' as const, label: 'Extra Protein', price: '+$30', desc: 'Boost protein across all meals', icon: '💪' },
-                      { key: 'spiceLoverPack' as const, label: 'Spice Lover Pack', price: '+$10', desc: 'Hot sauce + extras', icon: '🌶️' },
-                      { key: 'packagingUpgrade' as const, label: 'Premium Packaging', price: '+$8', desc: 'Microwave-safe + labels', icon: '📦' },
                     ].map((addon) => (
                       <label
                         key={addon.key}
-                        className={`flex items-center justify-between p-5 rounded-xl border-2 cursor-pointer transition-all ${
+                        className={`flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 sm:p-5 rounded-xl border-2 cursor-pointer transition-all ${
                           addOns[addon.key]
                             ? 'border-orange-500 bg-orange-50 shadow-md'
                             : 'border-neutral-200 hover:border-orange-300 hover:shadow-sm'
                         }`}
                       >
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-4 flex-1 w-full sm:w-auto">
                           <div className="text-3xl">{addon.icon}</div>
-                          <div>
-                            <div className={`font-bold ${addOns[addon.key] ? 'text-orange-700' : 'text-neutral-900'}`}>
+                          <div className="flex-1">
+                            <div className={`font-bold text-sm sm:text-base ${addOns[addon.key] ? 'text-orange-700' : 'text-neutral-900'}`}>
                               {addon.label}
                             </div>
-                            <div className="text-sm text-neutral-500">{addon.desc}</div>
+                            <div className="text-xs sm:text-sm text-neutral-500">{addon.desc}</div>
                           </div>
                         </div>
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-4 mt-3 sm:mt-0 ml-auto">
                           <span className="text-lg font-bold text-neutral-900">{addon.price}</span>
                           <input
                             type="checkbox"
@@ -623,6 +623,13 @@ Balance: $${getBalance()}
           </div>
         </div>
       </div>
+
+      <Toast 
+        message="Estimate copied to clipboard!"
+        isVisible={showToast}
+        onClose={() => setShowToast(false)}
+        type="success"
+      />
     </section>
   );
 }

@@ -320,8 +320,6 @@ Thank you!`;
               {[
                 { key: 'deliveryDropOff' as const, label: 'Delivery drop-off', price: '+$15', desc: 'Right to your door' },
                 { key: 'extraProtein' as const, label: 'Extra protein', price: '+$30', desc: 'Boost protein across all meals' },
-                { key: 'spiceLoverPack' as const, label: 'Spice lover pack', price: '+$10', desc: 'Hot sauce + extras' },
-                { key: 'packagingUpgrade' as const, label: 'Premium packaging', price: '+$8', desc: 'Microwave-safe + labels' },
               ].map((addon) => (
                 <label
                   key={addon.key}

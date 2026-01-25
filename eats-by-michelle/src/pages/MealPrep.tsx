@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import EstimatorWizard from '../components/sections/EstimatorWizard';
 import StickyEstimateBar from '../components/ui/StickyEstimateBar';
+import { easings } from '../styles/designTokens';
 
 export default function MealPrep() {
+  const { scrollY } = useScroll();
+  
   // Track estimate values for sticky bar
   const [estimateData, setEstimateData] = useState({
     total: 0,
@@ -27,19 +30,30 @@ export default function MealPrep() {
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-6 bg-linear-to-br from-orange-50 to-amber-50 overflow-hidden">
         <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-20 left-10 w-96 h-96 bg-orange-500 rounded-full blur-3xl" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-amber-500 rounded-full blur-3xl" />
+          <motion.div 
+            className="absolute top-20 left-10 w-96 h-96 bg-orange-500 rounded-full blur-3xl" 
+            style={{ y: useTransform(scrollY, [0, 500], [0, -80]) }}
+          />
+          <motion.div 
+            className="absolute bottom-20 right-10 w-96 h-96 bg-amber-500 rounded-full blur-3xl" 
+            style={{ y: useTransform(scrollY, [0, 500], [0, 80]) }}
+          />
         </div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8, ease: easings.elegant }}
           >
-            <span className="inline-block px-4 py-2 bg-orange-100 text-orange-700 rounded-full text-sm font-semibold mb-6">
+            <motion.span 
+              className="inline-block px-4 py-2 bg-orange-100 text-orange-700 rounded-full text-sm font-semibold mb-6"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2, duration: 0.6, ease: easings.spring }}
+            >
               Fresh Meal Prep
-            </span>
+            </motion.span>
             <h1 className="text-5xl md:text-6xl font-bold text-neutral-900 mb-6">
               Fresh meal prep for your week
             </h1>
@@ -83,15 +97,31 @@ export default function MealPrep() {
                 desc: 'Fresh, prepped meals delivered and ready to heat + eat',
                 emoji: '✨'
               },
-            ].map((item) => (
+            ].map((item, index) => (
               <motion.div
                 key={item.step}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                transition={{ 
+                  delay: index * 0.15, 
+                  duration: 0.6, 
+                  ease: easings.smooth 
+                }}
+                whileHover={{ 
+                  y: -8, 
+                  transition: { duration: 0.3, ease: easings.spring } 
+                }}
                 className="text-center"
               >
-                <div className="text-6xl mb-4">{item.emoji}</div>
+                <motion.div 
+                  className="text-6xl mb-4"
+                  whileHover={{ 
+                    scale: 1.2, 
+                    rotate: 10,
+                    transition: { duration: 0.3, ease: easings.bounce } 
+                  }}
+                >{item.emoji}</motion.div>
                 <div className="text-sm font-bold text-orange-600 mb-2">STEP {item.step}</div>
                 <h3 className="text-xl font-bold text-neutral-900 mb-3">{item.title}</h3>
                 <p className="text-neutral-600">{item.desc}</p>

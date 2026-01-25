@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
-import { motion, useScroll } from 'framer-motion';
+import { motion, useScroll, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import logo from '../../assets/Logo élégant de Eats by Michelle.png';
 
 export default function Header() {
   const { scrollYProgress } = useScroll();
@@ -44,9 +45,13 @@ export default function Header() {
             <Link 
               to="/" 
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="text-xl sm:text-2xl font-serif font-bold text-neutral-900 tracking-tight"
+              className="flex items-center"
             >
-              Eats by Michelle
+              <img 
+                src={logo} 
+                alt="Eats by Michelle" 
+                className="h-12 sm:h-14 w-auto"
+              />
             </Link>
             
             {/* Desktop Navigation */}
@@ -56,9 +61,6 @@ export default function Header() {
               </Link>
               <Link to="/event-catering" className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors font-medium">
                 Event Catering
-              </Link>
-              <Link to="/budget-assist" className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors font-medium">
-                Budget Assist
               </Link>
               <Link to="/#gallery" className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors font-medium">
                 Gallery
@@ -82,58 +84,49 @@ export default function Header() {
           </div>
           
           {/* Mobile Navigation */}
-          {mobileMenuOpen && (
-            <motion.nav
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="md:hidden py-4 border-t border-neutral-200"
-            >
-              <div className="flex flex-col gap-4">
-                <Link 
-                  to="/meal-prep"
-                  onClick={handleNavClick}
-                  className="text-base text-neutral-600 hover:text-neutral-900 transition-colors font-medium py-2"
-                >
-                  Meal Prep
-                </Link>
-                <Link 
-                  to="/event-catering"
-                  onClick={handleNavClick}
-                  className="text-base text-neutral-600 hover:text-neutral-900 transition-colors font-medium py-2"
-                >
-                  Event Catering
-                </Link>
-                <Link 
-                  to="/budget-assist"
-                  onClick={handleNavClick}
-                  className="text-base text-neutral-600 hover:text-neutral-900 transition-colors font-medium py-2"
-                >
-                  Budget Assist
-                </Link>
-                <Link 
-                  to="/#gallery" 
-                  onClick={handleNavClick}
-                  className="text-base text-neutral-600 hover:text-neutral-900 transition-colors font-medium py-2"
-                >
-                  Gallery
-                </Link>
-                <a 
-                  href="#menu" 
-                  onClick={handleNavClick}
-                  className="text-base text-neutral-600 hover:text-neutral-900 transition-colors font-medium py-2"
-                >
-                  Menu
-                </a>
-                <a 
-                  href="#booking" 
-                  onClick={handleNavClick}
-                  className="w-full py-3 bg-gradient-to-r from-orange-600 to-orange-500 text-white text-center font-medium rounded-full hover:from-orange-700 hover:to-orange-600 transition-all"
-                >
-                  Book Now
-                </a>
-              </div>
-            </motion.nav>
-          )}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.nav
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3 }}
+                className="md:hidden overflow-hidden"
+              >
+                <div className="flex flex-col gap-1 py-4 border-t border-neutral-200">
+                  <Link 
+                    to="/meal-prep"
+                    onClick={handleNavClick}
+                    className="text-base text-neutral-700 hover:text-orange-600 hover:bg-orange-50 active:bg-orange-100 transition-all font-medium py-4 px-4 rounded-lg"
+                  >
+                    Meal Prep
+                  </Link>
+                  <Link 
+                    to="/event-catering"
+                    onClick={handleNavClick}
+                    className="text-base text-neutral-700 hover:text-orange-600 hover:bg-orange-50 active:bg-orange-100 transition-all font-medium py-4 px-4 rounded-lg"
+                  >
+                    Event Catering
+                  </Link>
+                  <Link 
+                    to="/#gallery" 
+                    onClick={handleNavClick}
+                    className="text-base text-neutral-700 hover:text-orange-600 hover:bg-orange-50 active:bg-orange-100 transition-all font-medium py-4 px-4 rounded-lg"
+                  >
+                    Gallery
+                  </Link>
+                  <div className="my-3 border-t border-neutral-200"></div>
+                  <a 
+                    href="#booking" 
+                    onClick={handleNavClick}
+                    className="w-full py-4 bg-gradient-to-r from-orange-600 to-orange-500 text-white text-center font-semibold rounded-xl hover:from-orange-700 hover:to-orange-600 active:scale-98 transition-all shadow-md"
+                  >
+                    Book Now
+                  </a>
+                </div>
+              </motion.nav>
+            )}
+          </AnimatePresence>
         </div>
       </motion.header>
     </>

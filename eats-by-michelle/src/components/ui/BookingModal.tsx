@@ -62,7 +62,7 @@ export default function BookingModal({ isOpen, onClose, total, deposit, meals, v
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 20 }}
             transition={{ type: "spring", duration: 0.5 }}
-            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md mx-4 bg-white rounded-3xl shadow-2xl z-50 overflow-hidden border border-neutral-100"
+            className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md mx-4 max-h-[90vh] sm:max-h-[85vh] bg-white rounded-3xl shadow-2xl z-50 overflow-hidden border border-neutral-100 flex flex-col"
           >
             {/* Clean Header */}
             <div className="relative bg-white p-6 pb-4 border-b border-neutral-100">
@@ -81,7 +81,8 @@ export default function BookingModal({ isOpen, onClose, total, deposit, meals, v
               <p className="text-neutral-600 text-sm">Choose how you'd like to contact us</p>
             </div>
 
-            {/* Content */}
+            {/* Scrollable Content */}
+            <div className="overflow-y-auto flex-1 overscroll-contain">
             <div className="p-6">
               {/* Price Hero */}
               <div className="text-center mb-6">
@@ -195,6 +196,7 @@ export default function BookingModal({ isOpen, onClose, total, deposit, meals, v
                   <strong>Next steps:</strong> Once you reach out, we'll confirm your menu, dietary needs, and schedule your first delivery. A 20% deposit secures your booking!
                 </p>
               </div>
+            </div>
             </div>
           </motion.div>
         </>

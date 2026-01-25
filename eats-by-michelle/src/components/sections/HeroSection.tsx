@@ -1,8 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { easings } from '../../styles/designTokens';
 
-// Import images
-import img1 from '../../assets/IMG_0840.JPEG';
-import img2 from '../../assets/IMG_0849.JPEG';
+// Import optimized WebP images
+import img1 from '../../assets/optimized/IMG_0840.webp';
+import img2 from '../../assets/optimized/IMG_0849.webp';
 
 export default function HeroSection() {
   const { scrollY } = useScroll();
@@ -11,21 +12,33 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-[100dvh] flex items-center overflow-hidden pb-24 md:pb-0" style={{ scrollMarginTop: '80px' }}>
-      {/* Blur blob backgrounds for depth */}
-      <div className="absolute top-20 right-0 w-96 h-96 bg-amber-100/30 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 left-0 w-80 h-80 bg-orange-50/40 rounded-full blur-3xl" />
+      {/* Blur blob backgrounds for depth - with parallax */}
+      <motion.div 
+        className="absolute top-20 right-0 w-96 h-96 bg-amber-100/30 rounded-full blur-3xl" 
+        style={{ y: useTransform(scrollY, [0, 500], [0, -100]) }}
+      />
+      <motion.div 
+        className="absolute bottom-20 left-0 w-80 h-80 bg-orange-50/40 rounded-full blur-3xl" 
+        style={{ y: useTransform(scrollY, [0, 500], [0, 100]) }}
+      />
       
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ 
+              duration: 1.2, 
+              ease: [0.215, 0.61, 0.355, 1] // elegant easing
+            }}
             style={{ opacity: heroOpacity }}
           >
             <motion.div 
               className="inline-block px-4 py-1.5 bg-neutral-900/5 backdrop-blur-sm text-neutral-700 rounded-full text-xs font-medium mb-6 tracking-wide uppercase border border-neutral-200/50"
-              whileHover={{ scale: 1.05 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.8, ease: easings.elegant }}
+              whileHover={{ scale: 1.05, transition: { duration: 0.2, ease: easings.spring } }}
             >
               Halifax Home Cook
             </motion.div>
@@ -43,17 +56,31 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
               <motion.a 
                 href="#booking" 
-                className="group w-full sm:w-auto text-center px-10 py-4 bg-linear-to-r from-orange-600 to-orange-500 text-white font-medium rounded-full hover:from-orange-700 hover:to-orange-600 transition-all shadow-lg hover:shadow-2xl relative overflow-hidden hover-lift"
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.96 }}
+                className="group w-full sm:w-auto text-center px-10 py-4 bg-linear-to-r from-orange-600 to-orange-500 text-white font-medium rounded-full hover:from-orange-700 hover:to-orange-600 transition-all shadow-lg hover:shadow-2xl relative overflow-hidden"
+                whileHover={{ 
+                  scale: 1.02, 
+                  y: -4,
+                  transition: { duration: 0.3, ease: easings.spring }
+                }}
+                whileTap={{ scale: 0.98 }}
               >
+                <motion.span 
+                  className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"
+                  initial={{ x: '-100%' }}
+                  whileHover={{ x: '100%' }}
+                  transition={{ duration: 0.6, ease: easings.smooth }}
+                />
                 <span className="relative z-10">Book Your Home Meal</span>
               </motion.a>
               <motion.a 
                 href="#services" 
-                className="w-full sm:w-auto text-center px-10 py-4 border-2 border-orange-300 text-neutral-900 font-medium rounded-full hover:border-orange-600 hover:bg-orange-50 transition-all hover-lift"
-                whileHover={{ scale: 1.02, y: -2 }}
-                whileTap={{ scale: 0.96 }}
+                className="w-full sm:w-auto text-center px-10 py-4 border-2 border-orange-300 text-neutral-900 font-medium rounded-full hover:border-orange-600 hover:bg-orange-50 transition-all"
+                whileHover={{ 
+                  scale: 1.02, 
+                  y: -4,
+                  transition: { duration: 0.3, ease: easings.spring }
+                }}
+                whileTap={{ scale: 0.98 }}
               >
                 View Services
               </motion.a>
@@ -63,14 +90,14 @@ export default function HeroSection() {
               <a href="tel:9023188172" className="flex items-center gap-3 hover:text-neutral-900 transition-all group">
                 <motion.span 
                   className="w-2 h-2 bg-neutral-400 rounded-full group-hover:bg-neutral-900 transition-colors"
-                  whileHover={{ scale: 1.5 }}
+                  whileHover={{ scale: 1.8, transition: { duration: 0.2, ease: easings.bounce } }}
                 />
                 <span className="font-medium">902-318-8172</span>
               </a>
               <a href="https://www.instagram.com/eats.bymichelle/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-neutral-900 transition-all group">
                 <motion.span 
                   className="w-2 h-2 bg-neutral-400 rounded-full group-hover:bg-neutral-900 transition-colors"
-                  whileHover={{ scale: 1.5 }}
+                  whileHover={{ scale: 1.8, transition: { duration: 0.2, ease: easings.bounce } }}
                 />
                 <span className="font-medium">@eats.bymichelle</span>
               </a>

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import { useCallback, useEffect, useState } from 'react';
+import LazyImage from './LazyImage';
 
 interface StoryCardProps {
   image: string;
@@ -115,11 +116,10 @@ export default function StoryCarousel({ images }: { images: string[] }) {
               >
                 {/* Image */}
                 <div className="relative h-[400px] sm:h-[450px] overflow-hidden">
-                  <img
+                  <LazyImage
                     src={story.image}
                     alt={story.title}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    draggable={false}
                   />
                 </div>
               </motion.div>

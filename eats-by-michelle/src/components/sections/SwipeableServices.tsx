@@ -1,33 +1,19 @@
 import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
-import { ChevronLeft, ChevronRight, ChefHat, ShoppingCart, Package } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { ChevronLeft, ChevronRight, ChefHat, Package } from 'lucide-react';
+import { useCallback } from 'react';
 
 export default function SwipeableServices() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: 'center',
     loop: true,
     skipSnaps: false,
+    dragFree: true,
+    containScroll: 'trimSnaps',
   });
-
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(false);
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
-
-  const onSelect = useCallback(() => {
-    if (!emblaApi) return;
-    setCanScrollPrev(emblaApi.canScrollPrev());
-    setCanScrollNext(emblaApi.canScrollNext());
-  }, [emblaApi]);
-
-  useEffect(() => {
-    if (!emblaApi) return;
-    onSelect();
-    emblaApi.on('select', onSelect);
-    emblaApi.on('reInit', onSelect);
-  }, [emblaApi, onSelect]);
 
   const services = [
     {
@@ -47,24 +33,6 @@ export default function SwipeableServices() {
       description: 'Scales to any group size',
       buttonText: 'Learn More',
       buttonLink: '/event-catering',
-    },
-    {
-      icon: ShoppingCart,
-      title: 'Budget Assist (Shop for You)',
-      tagline: 'You cook, I make it easy.',
-      tag: 'Budget-Friendly',
-      gradient: 'from-orange-400 to-amber-400',
-      highlights: [
-        'Custom grocery list + budget plan',
-        'I shop for your ingredients',
-        'Drop-off at your door',
-        'Recipe cards included (optional)',
-        'Great for busy weeks + control',
-      ],
-      price: 'From $80',
-      description: 'Per shopping trip',
-      buttonText: 'Learn More',
-      buttonLink: '/budget-assist',
     },
 
     {
@@ -167,25 +135,23 @@ export default function SwipeableServices() {
             </div>
           </div>
 
-          {/* Navigation Arrows */}
+          {/* Navigation Arrows - Always enabled with loop */}
           <motion.button
             onClick={scrollPrev}
+            disabled={!emblaApi}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            className={`absolute left-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white border-2 border-neutral-200 shadow-lg flex items-center justify-center transition-all hover:border-orange-500 ${
-              !canScrollPrev && 'opacity-30 cursor-not-allowed'
-            }`}
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white border-2 border-neutral-200 shadow-lg flex items-center justify-center transition-all hover:border-orange-500 hover:bg-orange-50 disabled:opacity-30"
           >
             <ChevronLeft className="w-6 h-6 text-neutral-700" />
           </motion.button>
 
           <motion.button
             onClick={scrollNext}
+            disabled={!emblaApi}
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
-            className={`absolute right-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white border-2 border-neutral-200 shadow-lg flex items-center justify-center transition-all hover:border-orange-500 ${
-              !canScrollNext && 'opacity-30 cursor-not-allowed'
-            }`}
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white border-2 border-neutral-200 shadow-lg flex items-center justify-center transition-all hover:border-orange-500 hover:bg-orange-50 disabled:opacity-30"
           >
             <ChevronRight className="w-6 h-6 text-neutral-700" />
           </motion.button>

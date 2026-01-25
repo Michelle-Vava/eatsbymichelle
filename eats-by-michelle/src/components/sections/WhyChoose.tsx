@@ -29,7 +29,7 @@ export default function WhyChoose() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: idx * 0.1 }}
-            className="text-center"
+            className="text-center p-4 rounded-2xl hover:bg-orange-50 active:bg-orange-100 transition-all"
           >
             <h3 className="text-xl font-bold mb-2 text-neutral-900">{item.title}</h3>
             <p className="text-neutral-600">{item.desc}</p>

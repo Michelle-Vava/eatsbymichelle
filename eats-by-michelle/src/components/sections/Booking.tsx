@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { easings } from '../../styles/designTokens';
 
 const steps = [
   { num: "1", title: "Choose Service", desc: "Pick what fits your needs" },
@@ -25,14 +26,36 @@ export default function Booking() {
 
       <div className="max-w-3xl mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-8 sm:mb-12">
-          {steps.map((step) => (
-            <div key={step.num} className="text-center">
-              <div className="w-12 h-12 bg-gradient-to-br from-orange-600 to-orange-500 text-white rounded-full flex items-center justify-center font-bold text-lg mb-3 mx-auto shadow-md">
+          {steps.map((step, index) => (
+            <motion.div 
+              key={step.num} 
+              className="text-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ 
+                delay: index * 0.1, 
+                duration: 0.5, 
+                ease: easings.smooth 
+              }}
+              whileHover={{ 
+                y: -8, 
+                transition: { duration: 0.3, ease: easings.spring } 
+              }}
+            >
+              <motion.div 
+                className="w-12 h-12 bg-gradient-to-br from-orange-600 to-orange-500 text-white rounded-full flex items-center justify-center font-bold text-lg mb-3 mx-auto shadow-md"
+                whileHover={{ 
+                  scale: 1.15, 
+                  rotate: 360,
+                  transition: { duration: 0.5, ease: easings.spring } 
+                }}
+              >
                 {step.num}
-              </div>
+              </motion.div>
               <h4 className="font-bold mb-1 text-neutral-900">{step.title}</h4>
               <p className="text-sm text-neutral-600">{step.desc}</p>
-            </div>
+            </motion.div>
           ))}
         </div>
 

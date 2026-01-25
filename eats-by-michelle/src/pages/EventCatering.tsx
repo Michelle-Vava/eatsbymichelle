@@ -1,25 +1,39 @@
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ShoppingCart, Clock, MapPin, CheckCircle, Users, Star, Heart, Calendar } from 'lucide-react';
+import { easings } from '../styles/designTokens';
 
 export default function EventCatering() {
+  const { scrollY } = useScroll();
+  
   return (
     <>
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 px-6 bg-linear-to-br from-orange-50 to-amber-50 overflow-hidden">
         <div className="absolute inset-0 opacity-5">
-          <div className="absolute top-20 left-10 w-96 h-96 bg-orange-500 rounded-full blur-3xl" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-amber-500 rounded-full blur-3xl" />
+          <motion.div 
+            className="absolute top-20 left-10 w-96 h-96 bg-orange-500 rounded-full blur-3xl" 
+            style={{ y: useTransform(scrollY, [0, 500], [0, -80]) }}
+          />
+          <motion.div 
+            className="absolute bottom-20 right-10 w-96 h-96 bg-amber-500 rounded-full blur-3xl" 
+            style={{ y: useTransform(scrollY, [0, 500], [0, 80]) }}
+          />
         </div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8, ease: easings.elegant }}
           >
-            <span className="inline-block px-4 py-2 bg-orange-100 text-orange-700 rounded-full text-sm font-semibold mb-6">
+            <motion.span 
+              className="inline-block px-4 py-2 bg-orange-100 text-orange-700 rounded-full text-sm font-semibold mb-6"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2, duration: 0.6, ease: easings.spring }}
+            >
               Full-Service Event Catering
-            </span>
+            </motion.span>
             <h1 className="text-5xl md:text-6xl font-bold text-neutral-900 mb-6">
               I shop, I cook, you enjoy
             </h1>
@@ -27,18 +41,28 @@ export default function EventCatering() {
               From intimate date nights to family celebrations — I handle everything from grocery shopping to cooking to plating. You just relax and enjoy the moment.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
+              <motion.a 
                 href="#booking"
-                className="px-8 py-4 bg-linear-to-r from-orange-600 to-orange-500 text-white font-bold rounded-full shadow-lg hover:shadow-xl transition-all"
+                className="px-8 py-4 bg-linear-to-r from-orange-600 to-orange-500 text-white font-bold rounded-full shadow-lg hover:shadow-xl transition-all relative overflow-hidden"
+                whileHover={{ scale: 1.02, y: -4, transition: { duration: 0.3, ease: easings.spring } }}
+                whileTap={{ scale: 0.98 }}
               >
-                Book Your Event
-              </a>
-              <a
+                <motion.span 
+                  className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"
+                  initial={{ x: '-100%' }}
+                  whileHover={{ x: '100%' }}
+                  transition={{ duration: 0.6, ease: easings.smooth }}
+                />
+                <span className="relative z-10">Book Your Event</span>
+              </motion.a>
+              <motion.a
                 href="#pricing"
                 className="px-8 py-4 bg-white border-2 border-orange-500 text-orange-600 font-bold rounded-full hover:bg-orange-50 transition-all"
+                whileHover={{ scale: 1.02, y: -4, transition: { duration: 0.3, ease: easings.spring } }}
+                whileTap={{ scale: 0.98 }}
               >
                 See Pricing
-              </a>
+              </motion.a>
             </div>
           </motion.div>
         </div>
@@ -55,7 +79,7 @@ export default function EventCatering() {
           >
             <h2 className="text-4xl font-bold text-neutral-900 mb-6">Why Choose Event Catering?</h2>
             <p className="text-lg text-neutral-600 leading-relaxed">
-              Hosting shouldn\'t feel like work. Whether it\'s a romantic anniversary dinner, your best friend\'s birthday, or a family reunion, you deserve to be present. That\'s where I come in — I bring restaurant-quality food to your home, handle all the prep, and let you focus on making memories.
+              Hosting shouldn't feel like work. Whether it's a romantic anniversary dinner, your best friend's birthday, or a family reunion, you deserve to be present. That's where I come in — I bring restaurant-quality food to your home, handle all the prep, and let you focus on making memories.
             </p>
           </motion.div>
 
@@ -250,28 +274,20 @@ export default function EventCatering() {
               viewport={{ once: true }}
               className="p-8 bg-white rounded-2xl border-2 border-orange-200"
             >
-              <h3 className="text-2xl font-bold text-neutral-900 mb-2">Date Night for Two</h3>
-              <p className="text-sm text-neutral-600 mb-6">Intimate & romantic</p>
+              <h3 className="text-2xl font-bold text-neutral-900 mb-2">Intimate 3-Course Dinner</h3>
+              <p className="text-sm text-neutral-600 mb-6">Serves 2 people</p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
                   <span className="text-orange-500 mt-1">✓</span>
-                  <span className="text-neutral-700">Garlic butter shrimp appetizer</span>
+                  <span className="text-neutral-700"><strong>Appetizer:</strong> Garlic butter shrimp with herb crostini</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-orange-500 mt-1">✓</span>
-                  <span className="text-neutral-700">Pan-seared salmon with lemon butter sauce</span>
+                  <span className="text-neutral-700"><strong>Main:</strong> Pan-seared salmon, creamy garlic parmesan pasta, roasted vegetables</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-orange-500 mt-1">✓</span>
-                  <span className="text-neutral-700">Creamy garlic parmesan pasta</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-orange-500 mt-1">✓</span>
-                  <span className="text-neutral-700">Roasted vegetables</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-orange-500 mt-1">✓</span>
-                  <span className="text-neutral-700">Fresh salad with vinaigrette</span>
+                  <span className="text-neutral-700"><strong>Dessert:</strong> Seasonal fruit platter or custom sweet</span>
                 </li>
               </ul>
               <div className="mt-6 pt-6 border-t border-neutral-200">
@@ -285,32 +301,28 @@ export default function EventCatering() {
               viewport={{ once: true }}
               className="p-8 bg-white rounded-2xl border-2 border-orange-200"
             >
-              <h3 className="text-2xl font-bold text-neutral-900 mb-2">Family Celebration</h3>
-              <p className="text-sm text-neutral-600 mb-6">Serves 8-12 people</p>
+              <h3 className="text-2xl font-bold text-neutral-900 mb-2">Family-Style Celebration</h3>
+              <p className="text-sm text-neutral-600 mb-6">Serves 4+ people</p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
                   <span className="text-orange-500 mt-1">✓</span>
-                  <span className="text-neutral-700">Jollof rice party platter</span>
+                  <span className="text-neutral-700">Jollof rice party platter + grilled proteins</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-orange-500 mt-1">✓</span>
-                  <span className="text-neutral-700">Honey garlic chicken thighs</span>
+                  <span className="text-neutral-700">Honey garlic chicken thighs or BBQ beef</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-orange-500 mt-1">✓</span>
-                  <span className="text-neutral-700">Mac & cheese (creamy or baked)</span>
+                  <span className="text-neutral-700">Mac & cheese + fried plantain + mixed salad</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="text-orange-500 mt-1">✓</span>
-                  <span className="text-neutral-700">Plantain (fried or baked)</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="text-orange-500 mt-1">✓</span>
-                  <span className="text-neutral-700">Mixed green salad</span>
+                  <span className="text-neutral-700">Buffet or plated service, setup included</span>
                 </li>
               </ul>
               <div className="mt-6 pt-6 border-t border-neutral-200">
-                <p className="text-2xl font-bold text-orange-600">From $550</p>
+                <p className="text-2xl font-bold text-orange-600">From $350</p>
               </div>
             </motion.div>
           </div>
@@ -344,16 +356,25 @@ export default function EventCatering() {
             </div>
             <div className="max-w-2xl mx-auto space-y-4 text-left">
               <div className="flex items-start gap-3">
-                <span className="text-orange-500 mt-1">✓</span>
-                <p className="text-neutral-600"><strong>Small gatherings (2-4 people):</strong> $225-$350</p>
+                <span className="text-orange-500 mt-1 flex-shrink-0">✓</span>
+                <div className="text-sm sm:text-base text-neutral-600">
+                  <strong className="block sm:inline">Small gatherings (2-4):</strong>
+                  <span className="block sm:inline sm:ml-1">$225-$350</span>
+                </div>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-orange-500 mt-1">✓</span>
-                <p className="text-neutral-600"><strong>Medium events (6-10 people):</strong> $400-$550</p>
+                <span className="text-orange-500 mt-1 flex-shrink-0">✓</span>
+                <div className="text-sm sm:text-base text-neutral-600">
+                  <strong className="block sm:inline">Medium events (6-10):</strong>
+                  <span className="block sm:inline sm:ml-1">$400-$550</span>
+                </div>
               </div>
               <div className="flex items-start gap-3">
-                <span className="text-orange-500 mt-1">✓</span>
-                <p className="text-neutral-600"><strong>Large celebrations (12+ people):</strong> Custom quote</p>
+                <span className="text-orange-500 mt-1 flex-shrink-0">✓</span>
+                <div className="text-sm sm:text-base text-neutral-600">
+                  <strong className="block sm:inline">Large celebrations (12+):</strong>
+                  <span className="block sm:inline sm:ml-1">Custom quote</span>
+                </div>
               </div>
             </div>
             <p className="mt-8 text-neutral-600">

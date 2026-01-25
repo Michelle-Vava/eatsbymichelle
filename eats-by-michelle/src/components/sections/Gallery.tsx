@@ -2,24 +2,24 @@ import { motion } from 'framer-motion';
 import { Instagram } from 'lucide-react';
 import StoryCarousel from '../ui/StoryCarousel';
 
-// Import all images
-import img1 from '../../assets/IMG_0067.JPEG';
-import img2 from '../../assets/IMG_0429.JPEG';
-import img3 from '../../assets/IMG_0840.JPEG';
-import img4 from '../../assets/IMG_0849.JPEG';
-import img5 from '../../assets/IMG_0890.JPEG';
-import img6 from '../../assets/IMG_0971.JPEG';
-import img7 from '../../assets/IMG_1023.JPEG';
-import img8 from '../../assets/IMG_1047.JPEG';
-import img9 from '../../assets/IMG_1055.JPEG';
-import img10 from '../../assets/IMG_1165.JPEG';
-import img11 from '../../assets/IMG_1591.JPEG';
-import img12 from '../../assets/IMG_1592.JPEG';
-import img13 from '../../assets/IMG_1613.JPEG';
-import img14 from '../../assets/IMG_2157.JPG';
-import img15 from '../../assets/IMG_8213.JPEG';
-import img16 from '../../assets/IMG_8385.JPEG';
-import img17 from '../../assets/IMG_8705.JPEG';
+// Import all optimized WebP images
+import img1 from '../../assets/optimized/IMG_0067.webp';
+import img2 from '../../assets/optimized/IMG_0429.webp';
+import img3 from '../../assets/optimized/IMG_0840.webp';
+import img4 from '../../assets/optimized/IMG_0849.webp';
+import img5 from '../../assets/optimized/IMG_0890.webp';
+import img6 from '../../assets/optimized/IMG_0971.webp';
+import img7 from '../../assets/optimized/IMG_1023.webp';
+import img8 from '../../assets/optimized/IMG_1047.webp';
+import img9 from '../../assets/optimized/IMG_1055.webp';
+import img10 from '../../assets/optimized/IMG_1165.webp';
+import img11 from '../../assets/optimized/IMG_1591.webp';
+import img12 from '../../assets/optimized/IMG_1592.webp';
+import img13 from '../../assets/optimized/IMG_1613.webp';
+import img14 from '../../assets/optimized/IMG_2157.webp';
+import img15 from '../../assets/optimized/IMG_8213.webp';
+import img16 from '../../assets/optimized/IMG_8385.webp';
+import img17 from '../../assets/optimized/IMG_8705.webp';
 
 export default function Gallery() {
   return (
