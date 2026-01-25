@@ -5,9 +5,9 @@ import { useState } from 'react';
 
 const navItems = [
   { icon: Home, label: 'Home', path: '/' },
-  { icon: Utensils, label: 'Services', path: '/meal-prep' },
+  { icon: Utensils, label: 'Meal Prep', path: '/meal-prep' },
   { icon: Calendar, label: 'Book', path: '#booking' },
-  { icon: Menu, label: 'Menu', path: '/#gallery' },
+  { icon: Menu, label: 'Gallery', path: '/#gallery' },
 ];
 
 export default function BottomNav() {

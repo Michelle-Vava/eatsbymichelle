@@ -19,26 +19,29 @@ export default function Header() {
   
   const handleNavClick = () => {
     setMobileMenuOpen(false);
+    // Scroll to top when navigating
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }, 100);
   };
 
   return (
     <>
-      {/* Progress bar */}
+      {/* Progress bar - hidden on mobile for performance */}
       <motion.div 
-        className="fixed top-0 left-0 right-0 h-0.5 bg-neutral-900 origin-left z-50"
+        className="hidden md:block fixed top-0 left-0 right-0 h-0.5 bg-neutral-900 origin-left z-50"
         style={{ scaleX: scrollYProgress }}
       />
 
       {/* Header - Transparent → Solid on Scroll */}
       <motion.header 
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           isScrolled 
             ? 'backdrop-blur-xl bg-[#faf8f5]/95 shadow-lg border-b border-neutral-200' 
             : 'bg-transparent'
         }`}
-        initial={{ y: -100 }}
+        initial={false}
         animate={{ y: 0 }}
-        transition={{ duration: 0.6 }}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4 sm:py-5">
@@ -91,9 +94,9 @@ export default function Header() {
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.3 }}
-                className="md:hidden overflow-hidden"
+                className="md:hidden overflow-hidden bg-white rounded-b-2xl shadow-lg"
               >
-                <div className="flex flex-col gap-1 py-4 border-t border-neutral-200">
+                <div className="flex flex-col gap-1 py-4 px-2 border-t border-neutral-200">
                   <Link 
                     to="/meal-prep"
                     onClick={handleNavClick}

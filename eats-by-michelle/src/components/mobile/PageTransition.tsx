@@ -6,15 +6,17 @@ interface PageTransitionProps {
 }
 
 export default function PageTransition({ children }: PageTransitionProps) {
+  // Detect if mobile
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  
   return (
     <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
       transition={{
-        type: 'spring',
-        stiffness: 260,
-        damping: 20
+        duration: isMobile ? 0.2 : 0.3,
+        ease: 'easeInOut'
       }}
     >
       {children}

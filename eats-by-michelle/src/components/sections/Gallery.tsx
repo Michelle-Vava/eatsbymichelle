@@ -53,9 +53,9 @@ export default function Gallery() {
           href="https://instagram.com/eats.bymichelle" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-full hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg hover:shadow-xl group hover-lift"
+          className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-full hover:from-purple-700 hover:to-pink-700 active:from-purple-800 active:to-pink-800 transition-all shadow-lg hover:shadow-xl active:shadow-md group hover-lift"
           whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.96 }}
+          whileTap={{ scale: 0.97, y: 0 }}
         >
           <Instagram className="w-5 h-5" />
           <span>Follow on Instagram</span>

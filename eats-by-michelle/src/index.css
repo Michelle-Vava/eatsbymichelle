@@ -13,14 +13,30 @@
   * {
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;
+    /* Better touch targets on mobile */
+    touch-action: manipulation;
+  }
+
+  /* Improve button/link responsiveness on touch */
+  button, a, [role="button"] {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
   body {
     @apply antialiased bg-[#faf8f5] text-neutral-900;
     /* Prevent pull-to-refresh on mobile browsers */
     overscroll-behavior-y: contain;
-    /* Smooth scrolling on all platforms */
-    -webkit-overflow-scrolling: touch;
+    /* Smooth scrolling - instant on mobile for better performance */
+    scroll-behavior: auto;
+  }
+
+  /* Smooth scroll only on desktop */
+  @media (min-width: 768px) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   /* Advanced animations */

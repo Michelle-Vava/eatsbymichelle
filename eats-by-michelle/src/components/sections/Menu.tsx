@@ -1,6 +1,6 @@
 import { motion, useScroll } from 'framer-motion';
 import { useRef } from 'react';
-import { Soup, Flame, UtensilsCrossed, Drumstick, ChefHat, Leaf } from 'lucide-react';
+import { Soup, Flame, UtensilsCrossed, Drumstick } from 'lucide-react';
 
 const menuCategories = [
   {
@@ -34,22 +34,6 @@ const menuCategories = [
     gradient: "from-orange-600 to-red-600",
     bgColor: "bg-orange-50",
     iconColor: "text-orange-700"
-  },
-  {
-    title: "Spicy Favorites",
-    items: ["Heat levels customized to your kick", "Bold Caribbean flavors", "Perfectly seasoned proteins"],
-    icon: ChefHat,
-    gradient: "from-red-600 to-orange-500",
-    bgColor: "bg-red-50",
-    iconColor: "text-red-700"
-  },
-  {
-    title: "Fresh + Seasonal",
-    items: ["Rotating seasonal dishes", "Michelle's special creations", "Custom requests welcome"],
-    icon: Leaf,
-    gradient: "from-green-500 to-emerald-600",
-    bgColor: "bg-green-50",
-    iconColor: "text-green-600"
   }
 ];
 
@@ -82,7 +66,7 @@ export default function Menu() {
         </p>
       </motion.div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 max-w-5xl mx-auto">
         {menuCategories.map((category, idx) => {
           return (
             <motion.div
@@ -96,6 +80,7 @@ export default function Menu() {
               <motion.div
                 className="relative"
                 whileHover={{ y: -8 }}
+                whileTap={{ scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 {/* Circular Icon with Gradient Border */}
@@ -155,9 +140,9 @@ export default function Menu() {
         </p>
         <motion.a
           href="#booking"
-          className="inline-block px-10 py-4 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-bold rounded-full hover:from-orange-700 hover:to-orange-600 transition-all shadow-lg hover:shadow-xl hover-lift"
+          className="inline-block px-10 py-4 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-bold rounded-full hover:from-orange-700 hover:to-orange-600 active:from-orange-800 active:to-orange-700 transition-all shadow-lg hover:shadow-xl active:shadow-md hover-lift"
           whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.96 }}
+          whileTap={{ scale: 0.97, y: 0 }}
         >
           Request Your Custom Menu
         </motion.a>

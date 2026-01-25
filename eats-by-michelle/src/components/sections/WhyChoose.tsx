@@ -1,9 +1,25 @@
 import { motion } from 'framer-motion';
+import { Drumstick, Target, Sparkles } from 'lucide-react';
 
 const whyChooseItems = [
-  { title: "No Boring Chicken Breast", desc: "Thighs, drumsticks, beef, lamb — real flavor, real portions" },
-  { title: "Customized to You", desc: "Your spice level, your dietary needs, your preferences" },
-  { title: "More Than a Meal", desc: "Thoughtful prep, beautiful presentation, care in every detail" }
+  { 
+    title: "No Boring Chicken Breast", 
+    desc: "Thighs, drumsticks, beef, lamb — real flavor, real portions",
+    icon: Drumstick,
+    gradient: "from-orange-500 to-red-500"
+  },
+  { 
+    title: "Customized to You", 
+    desc: "Your spice level, your dietary needs, your preferences",
+    icon: Target,
+    gradient: "from-amber-500 to-orange-500"
+  },
+  { 
+    title: "More Than a Meal", 
+    desc: "Thoughtful prep, beautiful presentation, care in every detail",
+    icon: Sparkles,
+    gradient: "from-orange-600 to-amber-500"
+  }
 ];
 
 export default function WhyChoose() {
@@ -29,8 +45,13 @@ export default function WhyChoose() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: idx * 0.1 }}
-            className="text-center p-4 rounded-2xl hover:bg-orange-50 active:bg-orange-100 transition-all"
+            whileHover={{ scale: 1.05, y: -8 }}
+            whileTap={{ scale: 0.98 }}
+            className="text-center p-8 bg-white rounded-2xl shadow-lg hover:shadow-2xl active:shadow-md transition-all cursor-pointer"
           >
+            <div className={`w-16 h-16 bg-gradient-to-br ${item.gradient} rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md`}>
+              <item.icon className="w-8 h-8 text-white" strokeWidth={2} />
+            </div>
             <h3 className="text-xl font-bold mb-2 text-neutral-900">{item.title}</h3>
             <p className="text-neutral-600">{item.desc}</p>
           </motion.div>

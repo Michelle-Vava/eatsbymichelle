@@ -56,13 +56,13 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
               <motion.a 
                 href="#booking" 
-                className="group w-full sm:w-auto text-center px-10 py-4 bg-linear-to-r from-orange-600 to-orange-500 text-white font-medium rounded-full hover:from-orange-700 hover:to-orange-600 transition-all shadow-lg hover:shadow-2xl relative overflow-hidden"
+                className="group w-full sm:w-auto text-center px-10 py-4 bg-linear-to-r from-orange-600 to-orange-500 text-white font-medium rounded-full hover:from-orange-700 hover:to-orange-600 active:from-orange-800 active:to-orange-700 transition-all shadow-lg hover:shadow-2xl active:shadow-md relative overflow-hidden"
                 whileHover={{ 
                   scale: 1.02, 
                   y: -4,
                   transition: { duration: 0.3, ease: easings.spring }
                 }}
-                whileTap={{ scale: 0.98 }}
+                whileTap={{ scale: 0.98, y: 0 }}
               >
                 <motion.span 
                   className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"
@@ -74,33 +74,43 @@ export default function HeroSection() {
               </motion.a>
               <motion.a 
                 href="#services" 
-                className="w-full sm:w-auto text-center px-10 py-4 border-2 border-orange-300 text-neutral-900 font-medium rounded-full hover:border-orange-600 hover:bg-orange-50 transition-all"
+                className="w-full sm:w-auto text-center px-10 py-4 border-2 border-orange-300 text-neutral-900 font-medium rounded-full hover:border-orange-600 hover:bg-orange-50 active:border-orange-700 active:bg-orange-100 transition-all"
                 whileHover={{ 
                   scale: 1.02, 
                   y: -4,
                   transition: { duration: 0.3, ease: easings.spring }
                 }}
-                whileTap={{ scale: 0.98 }}
+                whileTap={{ scale: 0.97, y: 0 }}
               >
                 View Services
               </motion.a>
             </div>
 
             <div className="flex flex-col gap-3 text-base text-neutral-600">
-              <a href="tel:9023188172" className="flex items-center gap-3 hover:text-neutral-900 transition-all group">
+              <motion.a 
+                href="tel:9023188172" 
+                className="flex items-center gap-3 hover:text-neutral-900 active:text-orange-600 transition-all group"
+                whileTap={{ scale: 0.98 }}
+              >
                 <motion.span 
                   className="w-2 h-2 bg-neutral-400 rounded-full group-hover:bg-neutral-900 transition-colors"
                   whileHover={{ scale: 1.8, transition: { duration: 0.2, ease: easings.bounce } }}
                 />
                 <span className="font-medium">902-318-8172</span>
-              </a>
-              <a href="https://www.instagram.com/eats.bymichelle/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-neutral-900 transition-all group">
+              </motion.a>
+              <motion.a 
+                href="https://www.instagram.com/eats.bymichelle/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="flex items-center gap-3 hover:text-neutral-900 active:text-orange-600 transition-all group"
+                whileTap={{ scale: 0.98 }}
+              >
                 <motion.span 
                   className="w-2 h-2 bg-neutral-400 rounded-full group-hover:bg-neutral-900 transition-colors"
                   whileHover={{ scale: 1.8, transition: { duration: 0.2, ease: easings.bounce } }}
                 />
                 <span className="font-medium">@eats.bymichelle</span>
-              </a>
+              </motion.a>
             </div>
           </motion.div>
 
