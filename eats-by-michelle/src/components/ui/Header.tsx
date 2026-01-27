@@ -27,9 +27,9 @@ export default function Header() {
 
   return (
     <>
-      {/* Progress bar - hidden on mobile for performance */}
+      {/* Progress bar */}
       <motion.div 
-        className="hidden md:block fixed top-0 left-0 right-0 h-0.5 bg-neutral-900 origin-left z-50"
+        className="fixed top-0 left-0 right-0 h-0.5 bg-neutral-900 origin-left z-50"
         style={{ scaleX: scrollYProgress }}
       />
 
@@ -57,8 +57,8 @@ export default function Header() {
               />
             </Link>
             
-            {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center gap-8">
+            {/* Navigation - responsive */}
+            <nav className="hidden sm:flex items-center gap-4 lg:gap-8">
               <Link to="/meal-prep" className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors font-medium">
                 Meal Prep
               </Link>
@@ -70,7 +70,7 @@ export default function Header() {
               </Link>
               <a 
                 href="#booking" 
-                className="px-6 py-2.5 bg-linear-to-r from-orange-600 to-orange-500 text-white text-sm font-medium rounded-full hover:from-orange-700 hover:to-orange-600 transition-all shadow-sm"
+                className="px-4 lg:px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white text-sm font-medium rounded-full hover:from-orange-700 hover:to-orange-600 transition-all shadow-sm"
               >
                 Book Now
               </a>
@@ -79,7 +79,7 @@ export default function Header() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-neutral-900"
+              className="sm:hidden p-2 text-neutral-900"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -94,7 +94,7 @@ export default function Header() {
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.3 }}
-                className="md:hidden overflow-hidden bg-white rounded-b-2xl shadow-lg"
+                className="sm:hidden overflow-hidden bg-white rounded-b-2xl shadow-lg"
               >
                 <div className="flex flex-col gap-1 py-4 px-2 border-t border-neutral-200">
                   <Link 
