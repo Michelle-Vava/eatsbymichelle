@@ -53,15 +53,10 @@ Eats by Michelle is a modern, responsive web application showcasing a home cooki
 1. Clone the repository:
 ```bash
 git clone https://github.com/Michelle-Vava/eatsbymichelle.git
-cd eatsbymichelle
+cd eatsbymichelle/eats-by-michelle
 ```
 
-2. Navigate to the project directory:
-```bash
-cd eats-by-michelle
-```
-
-3. Install dependencies:
+2. Install dependencies:
 ```bash
 npm install
 ```
