@@ -1,16 +1,27 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { Phone, Calendar, Instagram } from 'lucide-react';
 
 export default function MobileCTA() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    gsap.from(containerRef.current, {
+      y: 100,
+      duration: 0.8,
+      delay: 1,
+      ease: 'back.out(1.2)'
+    });
+  }, { scope: containerRef });
+
   return (
-    <motion.div 
+    <div 
+      ref={containerRef}
       className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-neutral-200 shadow-2xl"
       style={{
         paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))'
       }}
-      initial={{ y: 100 }}
-      animate={{ y: 0 }}
-      transition={{ delay: 1, type: "spring", stiffness: 100 }}
     >
       <div className="flex items-center justify-around px-4 py-3">
         <a
@@ -37,6 +48,6 @@ export default function MobileCTA() {
           <span className="text-xs font-medium">Follow</span>
         </a>
       </div>
-    </motion.div>
+    </div>
   );
 }

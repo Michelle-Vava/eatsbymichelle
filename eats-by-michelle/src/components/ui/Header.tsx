@@ -9,6 +9,13 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   
+  // Calculate delay for initial header reveal based on session
+  // DEV MODE: Force delay for testing
+  // const isInitialSession = typeof sessionStorage !== 'undefined' && !sessionStorage.getItem('splashShown');
+  const isInitialSession = true;
+  // Delay: Splash wait (2.8s) + slight buffer if splash is actually showing
+  const headerDelay = isInitialSession ? 3 : 0;
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 100);
@@ -40,8 +47,13 @@ export default function Header() {
             ? 'backdrop-blur-xl bg-[#faf8f5]/95 shadow-lg border-b border-neutral-200' 
             : 'bg-transparent'
         }`}
-        initial={false}
-        animate={{ y: 0 }}
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ 
+          delay: headerDelay, 
+          duration: 0.8, 
+          ease: [0.22, 1, 0.36, 1] // Elegant easing
+        }}
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4 sm:py-5">
@@ -76,60 +88,9 @@ export default function Header() {
               </a>
             </nav>
             
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="sm:hidden p-2 text-neutral-900"
-              aria-label="Toggle menu"
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            {/* Mobile Placeholder (keep logo centered/balanced if needed, or just let it be) */}
+            <div className="sm:hidden w-8"></div> 
           </div>
-          
-          {/* Mobile Navigation */}
-          <AnimatePresence>
-            {mobileMenuOpen && (
-              <motion.nav
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.3 }}
-                className="sm:hidden overflow-hidden bg-white rounded-b-2xl shadow-lg"
-              >
-                <div className="flex flex-col gap-1 py-4 px-2 border-t border-neutral-200">
-                  <Link 
-                    to="/meal-prep"
-                    onClick={handleNavClick}
-                    className="text-base text-neutral-700 hover:text-orange-600 hover:bg-orange-50 active:bg-orange-100 transition-all font-medium py-4 px-4 rounded-lg"
-                  >
-                    Meal Prep
-                  </Link>
-                  <Link 
-                    to="/event-catering"
-                    onClick={handleNavClick}
-                    className="text-base text-neutral-700 hover:text-orange-600 hover:bg-orange-50 active:bg-orange-100 transition-all font-medium py-4 px-4 rounded-lg"
-                  >
-                    Event Catering
-                  </Link>
-                  <Link 
-                    to="/#gallery" 
-                    onClick={handleNavClick}
-                    className="text-base text-neutral-700 hover:text-orange-600 hover:bg-orange-50 active:bg-orange-100 transition-all font-medium py-4 px-4 rounded-lg"
-                  >
-                    Gallery
-                  </Link>
-                  <div className="my-3 border-t border-neutral-200"></div>
-                  <a 
-                    href="#booking" 
-                    onClick={handleNavClick}
-                    className="w-full py-4 bg-gradient-to-r from-orange-600 to-orange-500 text-white text-center font-semibold rounded-xl hover:from-orange-700 hover:to-orange-600 active:scale-98 transition-all shadow-md"
-                  >
-                    Book Now
-                  </a>
-                </div>
-              </motion.nav>
-            )}
-          </AnimatePresence>
         </div>
       </motion.header>
     </>

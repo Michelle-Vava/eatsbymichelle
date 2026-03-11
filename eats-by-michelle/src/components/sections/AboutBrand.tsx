@@ -1,22 +1,49 @@
-import { motion } from 'framer-motion';
-import { Heart, Users, Calendar } from 'lucide-react';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { aboutHighlights } from '../../data/homeData';
 
 export default function AboutBrand() {
-  const highlights = [
-    { icon: Heart, text: 'Custom menus' },
-    { icon: Users, text: 'Generous portions' },
-    { icon: Calendar, text: 'Fresh batches (1x or 2x/week)' },
-  ];
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    // Header Animation
+    gsap.fromTo('.about-content',
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.about-content',
+          start: 'top 80%',
+        }
+      }
+    );
+
+    // Pills Animation
+    gsap.fromTo('.about-pill',
+      { opacity: 0, scale: 0.9, y: 10 },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: 'back.out(1.7)',
+        scrollTrigger: {
+          trigger: '.about-pills-container',
+          start: 'top 90%',
+        }
+      }
+    );
+  }, { scope: containerRef });
 
   return (
-    <section className="py-16 sm:py-20 px-6 bg-gradient-to-b from-white to-orange-50/30">
+    <section ref={containerRef} className="py-16 sm:py-24 px-6 bg-white/40 backdrop-blur-md border-b border-white/20">
       <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
+        <div className="about-content text-center opacity-0">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-neutral-900 mb-6">
             What is Eats by Michelle?
           </h2>
@@ -28,23 +55,18 @@ export default function AboutBrand() {
           </p>
 
           {/* Pill Highlights */}
-          <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
-            {highlights.map((item, index) => (
-              <motion.div
+          <div className="about-pills-container flex flex-wrap justify-center gap-4 sm:gap-6">
+            {aboutHighlights.map((item, index) => (
+              <div
                 key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -2 }}
-                className="flex items-center gap-3 px-6 py-3 bg-white border-2 border-orange-200 rounded-full shadow-sm hover:shadow-md transition-all"
+                className="about-pill flex items-center gap-3 px-6 py-3 bg-white border-2 border-orange-200 rounded-full shadow-sm hover:shadow-md transition-all opacity-0 hover:-translate-y-1"
               >
                 <item.icon className="w-5 h-5 text-orange-600" />
                 <span className="text-sm sm:text-base font-semibold text-neutral-800">{item.text}</span>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -13,6 +13,13 @@ import Booking from '../components/sections/Booking';
 
 export default function Home() {
   const location = useLocation();
+  
+  // Calculate delay based on time since page load AND splash screen history
+  // Only delay if it's the very first load of the session (Splash Screen showing)
+  const isInitialSession = typeof sessionStorage !== 'undefined' && !sessionStorage.getItem('splashShown');
+  
+  // If splash is showing, delay hero. Otherwise show immediately.
+  const heroDelay = isInitialSession ? 2.2 : 0;
 
   useEffect(() => {
     // Handle hash navigation when component mounts
@@ -28,7 +35,7 @@ export default function Home() {
 
   return (
     <>
-      <HeroSection />
+      <HeroSection initialDelay={heroDelay} />
       <AboutBrand />
       <Experience />
       <WhyChoose />

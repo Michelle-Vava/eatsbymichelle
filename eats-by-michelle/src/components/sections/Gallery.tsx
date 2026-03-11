@@ -1,4 +1,6 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { Instagram } from 'lucide-react';
 import StoryCarousel from '../ui/StoryCarousel';
 
@@ -22,14 +24,44 @@ import img16 from '../../assets/optimized/IMG_8385.webp';
 import img17 from '../../assets/optimized/IMG_8705.webp';
 
 export default function Gallery() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    // Header
+    gsap.fromTo('.gallery-header',
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.gallery-header',
+          start: 'top 80%',
+        }
+      }
+    );
+
+    // Button
+    gsap.fromTo('.gallery-btn',
+      { opacity: 0, y: 10 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.6,
+        delay: 0.2,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.gallery-btn-container',
+          start: 'top 90%',
+        }
+      }
+    );
+  }, { scope: containerRef });
+
   return (
-    <section id="gallery" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24" style={{ scrollMarginTop: '80px' }}>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center mb-12"
-      >
+    <section id="gallery" ref={containerRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24" style={{ scrollMarginTop: '80px' }}>
+      <div className="gallery-header text-center mb-12 opacity-0">
         <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6 text-neutral-900">
           Recent Work
         </h2>
@@ -37,36 +69,25 @@ export default function Gallery() {
         <p className="section-intro max-w-2xl mx-auto">
           Real food, real clients, real flavor — swipe through the stories.
         </p>
-      </motion.div>
+      </div>
 
       {/* Story Carousel */}
       <StoryCarousel images={[img1, img2, img3, img4, img5, img6, img7, img8, img9, img10, img11, img12, img13, img14, img15, img16, img17]} />
 
-      <motion.div 
-        className="text-center mt-12"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.5 }}
-      >
-        <motion.a 
+      <div className="gallery-btn-container text-center mt-12">
+        <a 
           href="https://instagram.com/eats.bymichelle" 
           target="_blank" 
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-full hover:from-purple-700 hover:to-pink-700 active:from-purple-800 active:to-pink-800 transition-all shadow-lg hover:shadow-xl active:shadow-md group hover-lift"
-          whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.97, y: 0 }}
+          className="gallery-btn inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold rounded-full hover:from-purple-700 hover:to-pink-700 active:from-purple-800 active:to-pink-800 transition-all shadow-lg hover:shadow-xl active:shadow-md group hover-lift opacity-0 hover:-translate-y-1"
         >
           <Instagram className="w-5 h-5" />
           <span>Follow on Instagram</span>
-          <motion.span 
-            className="transition-transform"
-            whileHover={{ x: 2 }}
-          >
+          <span className="transition-transform group-hover:translate-x-1">
             →
-          </motion.span>
-        </motion.a>
-      </motion.div>
+          </span>
+        </a>
+      </div>
     </section>
   );
 }

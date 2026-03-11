@@ -14,16 +14,16 @@ export const spacing = {
 
 export const colors = {
   primary: {
-    50: '#fff7ed',
-    100: '#ffedd5',
-    200: '#fed7aa',
-    300: '#fdba74',
-    400: '#fb923c',
-    500: '#f97316',  // Main orange
-    600: '#ea580c',
-    700: '#c2410c',
-    800: '#9a3412',
-    900: '#7c2d12',
+    50: '#FFF8F1',
+    100: '#FFEAD1',
+    200: '#FDD1A0',
+    300: '#FCA96A',
+    400: '#FB7E39',
+    500: '#EA580C',  // Deep Persimmon (was bright orange #f97316)
+    600: '#D04209',
+    700: '#A6300E',
+    800: '#882B14',
+    900: '#712613',
   },
   neutral: {
     50: '#fafaf9',

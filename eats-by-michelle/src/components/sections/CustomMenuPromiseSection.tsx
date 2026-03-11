@@ -1,25 +1,49 @@
-import { motion } from 'framer-motion';
-import { Flame, Leaf, Fish, Drumstick, Cookie, Soup } from 'lucide-react';
+import { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { customMenuPreferences } from '../../data/preferences';
 
 export default function CustomMenuPromiseSection() {
-  const preferences = [
-    { icon: Flame, label: 'Spicy 🌶️ / Mild', color: 'from-red-500 to-orange-500' },
-    { icon: Drumstick, label: 'High protein', color: 'from-orange-600 to-amber-600' },
-    { icon: Soup, label: 'Comfort food', color: 'from-amber-500 to-yellow-500' },
-    { icon: Fish, label: 'No seafood', color: 'from-blue-400 to-cyan-400' },
-    { icon: Cookie, label: 'Creamy / Saucy', color: 'from-yellow-500 to-orange-400' },
-    { icon: Leaf, label: 'Meal prep friendly', color: 'from-green-500 to-emerald-500' },
-  ];
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    // Header Animation
+    gsap.fromTo('.promise-header',
+      { opacity: 0, y: 20 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.promise-header',
+          start: 'top 80%',
+        }
+      }
+    );
+
+    // Staggered Chips
+    gsap.fromTo('.preference-chip',
+      { opacity: 0, scale: 0.8, y: 10 },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.5,
+        stagger: 0.08,
+        ease: 'back.out(1.7)',
+        scrollTrigger: {
+          trigger: '.preference-grid',
+          start: 'top 85%',
+        }
+      }
+    );
+  }, { scope: containerRef });
 
   return (
-    <section className="py-20 px-6 bg-gradient-to-b from-orange-50/30 to-white">
+    <section ref={containerRef} className="py-20 px-6 bg-gradient-to-b from-orange-50/30 to-white">
       <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
+        <div className="promise-header text-center mb-12 opacity-0">
           <h2 className="text-4xl md:text-5xl font-bold text-neutral-900 mb-6">
             Your menu is custom. Always.
           </h2>
@@ -31,18 +55,13 @@ export default function CustomMenuPromiseSection() {
           </p>
 
           {/* Preference Chips */}
-          <div className="flex flex-wrap justify-center gap-4 max-w-3xl mx-auto">
-            {preferences.map((pref, index) => (
-              <motion.div
+          <div className="preference-grid flex flex-wrap justify-center gap-4 max-w-3xl mx-auto">
+            {customMenuPreferences.map((pref, index) => (
+              <div
                 key={index}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08 }}
-                whileHover={{ scale: 1.05, y: -2 }}
-                className="group relative"
+                className="preference-chip group relative opacity-0"
               >
-                <div className={`flex items-center gap-3 px-5 py-3 bg-white rounded-full border-2 border-neutral-200 hover:border-transparent shadow-sm hover:shadow-lg transition-all cursor-pointer overflow-hidden`}>
+                <div className={`flex items-center gap-3 px-5 py-3 bg-white rounded-full border-2 border-neutral-200 hover:border-transparent shadow-sm hover:shadow-lg transition-all cursor-pointer overflow-hidden transform hover:-translate-y-1 hover:scale-105`}>
                   {/* Gradient background on hover */}
                   <div className={`absolute inset-0 bg-gradient-to-r ${pref.color} opacity-0 group-hover:opacity-10 transition-opacity`} />
                   
@@ -54,10 +73,10 @@ export default function CustomMenuPromiseSection() {
                     {pref.label}
                   </span>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

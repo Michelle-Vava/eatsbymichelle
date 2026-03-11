@@ -1,62 +1,91 @@
-import { motion, useScroll } from 'framer-motion';
 import { useRef } from 'react';
-import { Soup, Flame, UtensilsCrossed, Drumstick } from 'lucide-react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { menuCategories } from '../../data/sampleMenu';
 
-const menuCategories = [
-  {
-    title: "Comfort + Creamy",
-    items: ["Creamy chicken thigh pasta", "Butter chicken + basmati", "Garlic parmesan wings"],
-    icon: Soup,
-    gradient: "from-amber-400 to-orange-500",
-    bgColor: "bg-amber-50",
-    iconColor: "text-amber-600"
-  },
-  {
-    title: "African-Inspired",
-    items: ["Jollof rice + chicken thighs", "Spicy beef stew + rice", "Fried rice + beef strips"],
-    icon: Flame,
-    gradient: "from-red-500 to-orange-600",
-    bgColor: "bg-red-50",
-    iconColor: "text-red-600"
-  },
-  {
-    title: "Asian Bowls",
-    items: ["Teriyaki beef bowl", "Stir-fry noodles + veggies", "Garlic soy chicken"],
-    icon: UtensilsCrossed,
-    gradient: "from-orange-400 to-amber-500",
-    bgColor: "bg-orange-50",
-    iconColor: "text-orange-600"
-  },
-  {
-    title: "Grilled + Hearty",
-    items: ["Charred chicken + seasoned rice", "BBQ wings + sides", "Suya-style beef"],
-    icon: Drumstick,
-    gradient: "from-orange-600 to-red-600",
-    bgColor: "bg-orange-50",
-    iconColor: "text-orange-700"
-  }
-];
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Menu() {
   const containerRef = useRef<HTMLDivElement>(null);
-  useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
+  
+  useGSAP(() => {
+    // Header Animation
+    gsap.fromTo('.menu-header',
+      { opacity: 0, y: 30 },
+      {
+        opacity: 1, 
+        y: 0, 
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.menu-header',
+          start: 'top 80%',
+        }
+      }
+    );
+
+    // Grid Items Animation with Stagger
+    gsap.fromTo('.menu-item',
+      { opacity: 0, scale: 0.9, y: 30 },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.6,
+        stagger: 0.2, // Stagger each item by 0.2s
+        ease: 'back.out(1.7)', // Nice bounce effect
+        scrollTrigger: {
+          trigger: '.menu-grid',
+          start: 'top 75%',
+        }
+      }
+    );
+     // List items cascade
+     menuCategories.forEach((_, idx) => {
+        gsap.fromTo(`.menu-list-item-${idx}`,
+            { opacity: 0, x: -10 },
+            {
+            opacity: 1,
+            x: 0,
+            duration: 0.4,
+            stagger: 0.1,
+            delay: 0.2, // Wait for card to appear
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: `.menu-item-${idx}`,
+                start: 'top 85%',
+            }
+            }
+        );
+    });
+
+        gsap.fromTo('.menu-cta',
+            { opacity: 0, y: 20 },
+            {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: 0.5,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: '.menu-cta',
+                    start: 'top 90%',
+                }
+            }
+        );
+
+  }, { scope: containerRef });
 
   return (
     <section 
       id="menu" 
       ref={containerRef}
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 sm:mb-24 py-12" 
+      className="py-24 bg-neutral-50/50 backdrop-blur-sm border-y border-neutral-200/50 relative" 
       style={{ scrollMarginTop: '80px' }}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-center mb-16"
-      >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="menu-header text-center mb-16 opacity-0">
         <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6 text-neutral-900">
           Sample Menu
         </h2>
@@ -64,24 +93,17 @@ export default function Menu() {
         <p className="section-intro max-w-2xl mx-auto">
           Here's the vibe. Your menu will be customized to your taste, dietary needs, and spice level.
         </p>
-      </motion.div>
+      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 max-w-5xl mx-auto">
+      <div className="menu-grid grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 max-w-5xl mx-auto">
         {menuCategories.map((category, idx) => {
           return (
-            <motion.div
+            <div
               key={category.title}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ delay: idx * 0.1, duration: 0.5 }}
-              className="group"
+              className={`menu-item menu-item-${idx} group opacity-0`} // Initial opacity 0 for GSAP
             >
-              <motion.div
-                className="relative"
-                whileHover={{ y: -8 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ type: "spring", stiffness: 300 }}
+              <div
+                className="relative transition-transform duration-300 hover:-translate-y-2"
               >
                 {/* Circular Icon with Gradient Border */}
                 <div className="relative mx-auto w-32 h-32 mb-6">
@@ -91,14 +113,6 @@ export default function Menu() {
                       <category.icon className={`w-16 h-16 ${category.iconColor} group-hover:scale-110 transition-transform duration-300`} strokeWidth={1.5} />
                     </div>
                   </div>
-                  
-                  {/* Shimmer effect on hover */}
-                  <motion.div
-                    className="absolute inset-0 rounded-full bg-gradient-to-tr from-transparent via-white/30 to-transparent opacity-0 group-hover:opacity-100 pointer-events-none"
-                    initial={{ rotate: 0 }}
-                    whileHover={{ rotate: 180 }}
-                    transition={{ duration: 0.8 }}
-                  />
                 </div>
 
                 {/* Content */}
@@ -107,46 +121,35 @@ export default function Menu() {
                     {category.title}
                   </h3>
                   <ul className="space-y-2">
-                    {category.items.map((item, itemIdx) => (
-                      <motion.li
+                    {category.items.map((item) => (
+                      <li
                         key={item}
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: idx * 0.1 + itemIdx * 0.05 }}
-                        className="text-neutral-600 text-sm"
+                        className={`menu-list-item-${idx} text-neutral-600 text-sm opacity-0`}
                       >
                         {item}
-                      </motion.li>
+                      </li>
                     ))}
                   </ul>
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           );
         })}
       </div>
 
       {/* Bottom CTA */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.5 }}
-        className="text-center mt-16"
-      >
+      <div className="menu-cta text-center mt-12 opacity-0">
         <p className="section-intro mb-6 italic">
           Don't see what you want? Just ask — everything is customizable.
         </p>
-        <motion.a
+        <a
           href="#booking"
-          className="inline-block px-10 py-4 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-bold rounded-full hover:from-orange-700 hover:to-orange-600 active:from-orange-800 active:to-orange-700 transition-all shadow-lg hover:shadow-xl active:shadow-md hover-lift"
-          whileHover={{ y: -2 }}
-          whileTap={{ scale: 0.97, y: 0 }}
+          className="inline-block px-10 py-4 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-bold rounded-full hover:from-orange-700 hover:to-orange-600 active:from-orange-800 active:to-orange-700 transition-all shadow-lg hover:shadow-xl active:shadow-md hover-lift hover:-translate-y-1"
         >
-          Request Your Custom Menu
-        </motion.a>
-      </motion.div>
+          Book Now
+        </a>
+      </div>
+      </div>
     </section>
   );
 }

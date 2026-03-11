@@ -1,5 +1,47 @@
 @import "tailwindcss";
 
+@theme {
+  /* Premium 'Spice' Palette - More mature, earthy orange */
+  --color-orange-50: #FFF8F1;
+  --color-orange-100: #FFEAD1;
+  --color-orange-200: #FDD1A0;
+  --color-orange-300: #FCA96A;
+  --color-orange-400: #FB7E39;
+  --color-orange-500: #EA580C; /* Refined from neon F97316 to deep persimmon */
+  --color-orange-600: #D04209;
+  --color-orange-700: #A6300E;
+  --color-orange-800: #882B14;
+  --color-orange-900: #712613;
+  --color-orange-950: #411107;
+
+  /* Premium 'Sand' Neutrals - Warmer and richer than default gray */
+  /* Updated neutral-50 to be slightly darker/visible against the white hero */
+  --color-neutral-50: #F4F2F0; 
+  --color-neutral-100: #EBE9E8;
+  --color-neutral-200: #E7E5E4;
+  --color-neutral-300: #D6D3D1;
+  --color-neutral-400: #A8A29E;
+  --color-neutral-500: #78716C;
+  --color-neutral-600: #57534E;
+  --color-neutral-700: #44403C;
+  --color-neutral-800: #292524;
+  --color-neutral-900: #1C1917;
+  --color-neutral-950: #0C0A09;
+  
+  /* Make sure 'gray' aliases to these new neutrals if used */
+  --color-gray-50: var(--color-neutral-50);
+  --color-gray-100: var(--color-neutral-100);
+  --color-gray-200: var(--color-neutral-200);
+  --color-gray-300: var(--color-neutral-300);
+  --color-gray-400: var(--color-neutral-400);
+  --color-gray-500: var(--color-neutral-500);
+  --color-gray-600: var(--color-neutral-600);
+  --color-gray-700: var(--color-neutral-700);
+  --color-gray-800: var(--color-neutral-800);
+  --color-gray-900: var(--color-neutral-900);
+  --color-gray-950: var(--color-neutral-950);
+}
+
 @layer base {
   /* Support iOS safe areas AND Android notches */
   :root {
@@ -25,11 +67,41 @@
   }
 
   body {
-    @apply antialiased bg-[#faf8f5] text-neutral-900;
+    @apply antialiased text-neutral-900;
+    
+    /* "Senior Level" Depth: Ambient Lighting */
+    background-color: #faf8f5;
+    background-image: radial-gradient(circle at 50% 0%, #ffffff 0%, #f2efe9 100%);
+    background-attachment: fixed; /* Keeps the "light source" fixed at top */
+
     /* Prevent pull-to-refresh on mobile browsers */
     overscroll-behavior-y: contain;
     /* Smooth scrolling - instant on mobile for better performance */
     scroll-behavior: auto;
+    /* Prevent horizontal scroll from animations */
+    overflow-x: hidden;
+    
+    /* Premium Design Touch: Subtle Grain Overlay */
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Premium Detail: Custom Text Selection Color */
+  ::selection {
+    background-color: var(--color-orange-200); /* Soft orange highlight */
+    color: var(--color-orange-900); /* Dark text for contrast */
   }
 
   /* Smooth scroll only on desktop */
@@ -47,6 +119,15 @@
 
   .animate-shimmer {
     animation: shimmer 2s infinite;
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .7; transform: scale(1.05); }
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse-slow 6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
 
   /* Editorial Typography Rhythm */

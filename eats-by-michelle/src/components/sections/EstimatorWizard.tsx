@@ -294,7 +294,7 @@ Balance: $${getBalance()}
                     <h3 className="text-2xl font-bold text-neutral-900">How many meals per day?</h3>
                   </div>
                   
-                  <div className="grid grid-cols-3 gap-4 mt-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
                     {[
                       { value: 1, label: '1 meal/day', desc: 'Dinner only', emoji: '🍽️' },
                       { value: 2, label: '2 meals/day', desc: 'Lunch + Dinner', emoji: '🍱🍽️' },
@@ -371,13 +371,13 @@ Balance: $${getBalance()}
                         <div className="flex items-start justify-between">
                           <div className="flex items-start gap-4">
                             <div className="text-4xl">{option.icon}</div>
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2 mb-1">
+                            <div className="flex-1 min-w-0">
+                              <div className="flex flex-wrap items-center gap-2 mb-1">
                                 <h4 className={`text-xl font-bold ${variety === option.value ? 'text-orange-700' : 'text-neutral-900'}`}>
                                   {option.label}
                                 </h4>
                                 {option.popular && (
-                                  <span className="px-2 py-0.5 bg-linear-to-r from-orange-500 to-red-500 text-white text-xs font-bold rounded-full">
+                                  <span className="px-2 py-0.5 bg-linear-to-r from-orange-500 to-red-500 text-white text-xs font-bold rounded-full whitespace-nowrap">
                                     Popular
                                   </span>
                                 )}
