@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { Users, Calendar, Sparkles, Truck, Package, ChevronLeft, ChevronRight, Check } from 'lucide-react';
+import { UserRound, CalendarDays, UtensilsCrossed, Palette, MapPin, Gem, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import Toast from '../ui/Toast';
 import { calculateTotal, getDeposit, getBalance, getTotalMeals, VARIETY_PRICES, type VarietyLevel, type AddOns } from '../../utils/estimatorCalc';
 
@@ -160,7 +160,7 @@ Balance: $${balance()}
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
-                      <Users className="w-6 h-6 text-white" />
+                      <UserRound className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-2xl font-bold text-neutral-900">How many people are you feeding?</h3>
                   </div>
@@ -212,7 +212,7 @@ Balance: $${balance()}
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-                      <Calendar className="w-6 h-6 text-white" />
+                      <CalendarDays className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-2xl font-bold text-neutral-900">How long should your plan last?</h3>
                   </div>
@@ -271,7 +271,7 @@ Balance: $${balance()}
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
-                      <Sparkles className="w-6 h-6 text-white" />
+                      <UtensilsCrossed className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-2xl font-bold text-neutral-900">How many meals per day?</h3>
                   </div>
@@ -330,7 +330,7 @@ Balance: $${balance()}
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center">
-                      <Sparkles className="w-6 h-6 text-white" />
+                      <Palette className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-2xl font-bold text-neutral-900">How much variety do you want?</h3>
                   </div>
@@ -408,7 +408,7 @@ Balance: $${balance()}
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-green-500 to-emerald-500 flex items-center justify-center">
-                      <Truck className="w-6 h-6 text-white" />
+                      <MapPin className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-2xl font-bold text-neutral-900">Choose your delivery plan</h3>
                   </div>
@@ -480,7 +480,7 @@ Balance: $${balance()}
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 flex items-center justify-center">
-                      <Package className="w-6 h-6 text-white" />
+                      <Gem className="w-6 h-6 text-white" />
                     </div>
                     <h3 className="text-2xl font-bold text-neutral-900">Add premium extras?</h3>
                   </div>

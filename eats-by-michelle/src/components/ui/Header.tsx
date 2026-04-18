@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react';
 import { motion, useScroll } from 'framer-motion';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import logo from '../../assets/Logo élégant de Eats by Michelle.png';
 
 export default function Header() {
   const { scrollYProgress } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
+  const { pathname } = useLocation();
   // Calculate delay for initial header reveal based on session
   const isInitialSession = typeof sessionStorage !== 'undefined' && !sessionStorage.getItem('splashShown');
   // Delay: Splash wait (2.8s) + slight buffer if splash is actually showing
@@ -60,24 +59,30 @@ export default function Header() {
             
             {/* Navigation - responsive */}
             <nav className="hidden sm:flex items-center gap-4 lg:gap-8">
-              <Link to="/meal-prep" className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors font-medium">
-                Meal Prep
-              </Link>
-              <Link to="/event-catering" className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors font-medium">
-                Event Catering
-              </Link>
-              <button
-                onClick={() => {
-                  if (location.pathname === '/') {
-                    document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
-                  } else {
-                    navigate('/#gallery');
-                  }
-                }}
-                className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors font-medium"
-              >
-                Gallery
-              </button>
+              {[
+                { to: '/meal-prep', label: 'Meal Prep' },
+                { to: '/event-catering', label: 'Event Catering' },
+                { to: '/gallery', label: 'Gallery' },
+              ].map(({ to, label }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className={`relative text-sm font-medium transition-colors py-1 ${
+                    pathname === to
+                      ? 'text-neutral-900'
+                      : 'text-neutral-600 hover:text-neutral-900'
+                  }`}
+                >
+                  {label}
+                  {pathname === to && (
+                    <motion.div
+                      layoutId="nav-indicator"
+                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-orange-500 rounded-full"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </Link>
+              ))}
               <Link
                 to="/book"
                 className="px-4 lg:px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white text-sm font-medium rounded-full hover:from-orange-700 hover:to-orange-600 transition-all shadow-sm"

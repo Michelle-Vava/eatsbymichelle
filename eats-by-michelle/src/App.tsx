@@ -8,6 +8,7 @@ import Home from './pages/Home';
 import MealPrep from './pages/MealPrep';
 import EventCatering from './pages/EventCatering';
 import Book from './pages/Book';
+import GalleryPage from './pages/Gallery';
 import SplashScreen from './components/mobile/SplashScreen';
 import PageTransition from './components/mobile/PageTransition';
 import BottomNav from './components/mobile/BottomNav';
@@ -42,6 +43,11 @@ function AppContent() {
             <Route path="/book" element={
               <PageTransition>
                 <Book />
+              </PageTransition>
+            } />
+            <Route path="/gallery" element={
+              <PageTransition>
+                <GalleryPage />
               </PageTransition>
             } />
           </Routes>
