@@ -2,15 +2,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { Users, Calendar, Sparkles, Truck, Package, ChevronLeft, ChevronRight, Check } from 'lucide-react';
 import Toast from '../ui/Toast';
+import { calculateTotal, getDeposit, getBalance, getTotalMeals, VARIETY_PRICES, type VarietyLevel, type AddOns } from '../../utils/estimatorCalc';
 
 export default function EstimatorWizard() {
   const [currentStep, setCurrentStep] = useState(1);
   const [people, setPeople] = useState<number>(1);
   const [days, setDays] = useState<number>(7);
   const [mealsPerDay, setMealsPerDay] = useState<number>(1);
-  const [variety, setVariety] = useState<'repeat' | 'mixed' | 'full'>('mixed');
+  const [variety, setVariety] = useState<VarietyLevel>('mixed');
   const [delivery, setDelivery] = useState<'single' | 'split'>('single');
-  const [addOns, setAddOns] = useState({
+  const [addOns, setAddOns] = useState<AddOns>({
     deliveryDropOff: false,
     extraProtein: false,
     spiceLoverPack: false,
@@ -20,14 +21,7 @@ export default function EstimatorWizard() {
 
   const totalSteps = 6;
 
-  const varietyPrices = {
-    repeat: 20,
-    mixed: 23,
-    full: 26,
-  };
 
-  const getTotalMeals = () => days * mealsPerDay;
-  
   const getRepeatLevel = () => {
     if (variety === 'repeat') return 'High repeats 🔁🔁🔁';
     if (variety === 'mixed') return 'Balanced repeats 🔁🔁';
@@ -60,21 +54,9 @@ export default function EstimatorWizard() {
     }
   };
 
-  const calculateTotal = () => {
-    const totalMeals = getTotalMeals();
-    let total = totalMeals * varietyPrices[variety];
-
-    if (addOns.deliveryDropOff) total += 15;
-    if (delivery === 'split') total += 20;
-    if (addOns.extraProtein) total += 30;
-    if (addOns.spiceLoverPack) total += 10;
-    if (addOns.packagingUpgrade) total += 8;
-
-    return total;
-  };
-
-  const getDeposit = () => Math.round(calculateTotal() * 0.2);
-  const getBalance = () => calculateTotal() - getDeposit();
+  const total = () => calculateTotal(days, mealsPerDay, variety, delivery, addOns);
+  const deposit = () => getDeposit(total());
+  const balance = () => getBalance(total());
 
   const varietyLabels = {
     repeat: 'Repeat Meals (Most Affordable)',
@@ -86,9 +68,9 @@ export default function EstimatorWizard() {
   useEffect(() => {
     const event = new CustomEvent('estimateUpdated', {
       detail: {
-        total: calculateTotal(),
-        deposit: getDeposit(),
-        meals: getTotalMeals(),
+        total: total(),
+        deposit: deposit(),
+        meals: getTotalMeals(days, mealsPerDay),
         variety: varietyLabels[variety].split(' (')[0],
       },
     });
@@ -107,15 +89,15 @@ export default function EstimatorWizard() {
     const estimate = `🍽️ Meal Prep Estimate
 
 📊 Your Plan:
-• ${getTotalMeals()} meals (${days} days × ${mealsPerDay} meal${mealsPerDay > 1 ? 's' : ''}/day)
+• ${getTotalMeals(days, mealsPerDay)} meals (${days} days × ${mealsPerDay} meal${mealsPerDay > 1 ? 's' : ''}/day)
 • ${people} ${people === 1 ? 'person' : 'people'}
 • ${varietyLabels[variety]}
 • ${delivery === 'split' ? 'Split delivery (2x/week)' : 'Single delivery'}
 
 💰 Pricing:
-Total: $${calculateTotal()}
-Deposit (20%): $${getDeposit()}
-Balance: $${getBalance()}
+Total: $${total()}
+Deposit (20%): $${deposit()}
+Balance: $${balance()}
 
 📧 Book at: mimivava26@gmail.com
 📱 Text: 902-318-8172
@@ -329,7 +311,7 @@ Balance: $${getBalance()}
                   
                   <div className="mt-6 p-4 bg-blue-50 rounded-xl border border-blue-100">
                     <p className="text-sm text-blue-800">
-                      <strong>Total meals:</strong> {getTotalMeals()} meals ({days} days × {mealsPerDay} meal{mealsPerDay > 1 ? 's' : ''}/day)
+                      <strong>Total meals:</strong> {getTotalMeals(days, mealsPerDay)} meals ({days} days × {mealsPerDay} meal{mealsPerDay > 1 ? 's' : ''}/day)
                     </p>
                   </div>
                 </div>
@@ -543,8 +525,8 @@ Balance: $${getBalance()}
                     <h4 className="font-bold text-neutral-900 mb-4">Your Estimate</h4>
                     <div className="space-y-2 mb-4">
                       <div className="flex justify-between text-sm">
-                        <span className="text-neutral-600">{getTotalMeals()} meals × ${varietyPrices[variety]}</span>
-                        <span className="font-semibold">${getTotalMeals() * varietyPrices[variety]}</span>
+                        <span className="text-neutral-600">{getTotalMeals(days, mealsPerDay)} meals × ${VARIETY_PRICES[variety]}</span>
+                        <span className="font-semibold">${getTotalMeals(days, mealsPerDay) * VARIETY_PRICES[variety]}</span>
                       </div>
                       {delivery === 'split' && (
                         <div className="flex justify-between text-sm">
@@ -576,11 +558,11 @@ Balance: $${getBalance()}
                     </div>
                     <div className="pt-4 border-t border-orange-300 flex justify-between items-baseline">
                       <span className="text-lg font-bold text-neutral-900">Total</span>
-                      <span className="text-4xl font-bold text-orange-600">${calculateTotal()}</span>
+                      <span className="text-4xl font-bold text-orange-600">${total()}</span>
                     </div>
                     <div className="mt-3 flex justify-between text-sm">
                       <span className="text-neutral-600">Deposit (20%)</span>
-                      <span className="font-semibold text-neutral-900">${getDeposit()}</span>
+                      <span className="font-semibold text-neutral-900">${deposit()}</span>
                     </div>
                   </div>
                 </div>

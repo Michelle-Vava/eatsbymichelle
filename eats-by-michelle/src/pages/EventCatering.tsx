@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Helmet } from 'react-helmet-async';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -165,6 +166,12 @@ export default function EventCatering() {
 
   return (
     <div ref={containerRef}>
+      <Helmet>
+        <title>Event Catering — Eats by Michelle</title>
+        <meta name="description" content="Private chef and event catering in Halifax, NS. Custom menus for dinner parties, birthdays, and special occasions." />
+        <meta property="og:title" content="Event Catering — Eats by Michelle" />
+        <meta property="og:description" content="Private chef and event catering in Halifax, NS. Custom menus for dinner parties, birthdays, and special occasions." />
+      </Helmet>
       {/* Hero Section */}
       <section className="hero-section relative pt-32 pb-20 px-6 bg-gradient-to-br from-orange-50 to-amber-50 overflow-hidden">
         <div className="absolute inset-0 opacity-5 pointer-events-none">
@@ -334,7 +341,7 @@ export default function EventCatering() {
           </div>
 
           <div className="menu-grid grid md:grid-cols-2 gap-8">
-            {sampleMenus.map((menu, index) => (
+            {sampleMenus.map((menu) => (
               <div
                 key={menu.title}
                 className="menu-card p-8 bg-white rounded-2xl border-2 border-orange-200"
@@ -366,7 +373,7 @@ export default function EventCatering() {
                     <li key={i} className="flex items-start gap-3">
                       <span className="text-orange-500 mt-1">✓</span>
                       <span className="text-neutral-700">
-                        {item.label && <strong>{item.label}: </strong>}
+                        {'label' in item && <strong>{item.label}: </strong>}
                         {item.desc}
                       </span>
                     </li>
@@ -425,16 +432,16 @@ export default function EventCatering() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
-                href="sms:9023188172"
+                href="/book"
                 className="px-8 py-4 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-bold rounded-full shadow-lg hover:shadow-xl transition-all transform hover:scale-105"
               >
-                Text Me
+                Book Online
               </a>
               <a
-                href="mailto:mimivava26@gmail.com"
+                href="sms:9023188172"
                 className="px-8 py-4 bg-white border-2 border-orange-500 text-orange-600 font-bold rounded-full hover:bg-orange-50 transition-all transform hover:scale-105"
               >
-                Email Me
+                Text Me
               </a>
             </div>
           </div>

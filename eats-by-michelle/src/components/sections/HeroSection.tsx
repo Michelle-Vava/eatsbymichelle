@@ -206,8 +206,8 @@ export default function HeroSection({ initialDelay = 0 }: HeroSectionProps) {
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 mb-10">
-              <a 
-                href="#booking" 
+              <a
+                href="/book"
                 className="hero-btn hero-btn-primary group w-full sm:w-auto text-center px-10 py-4 bg-gradient-to-r from-orange-600 to-orange-500 text-white font-medium rounded-full hover:from-orange-700 hover:to-orange-600 active:from-orange-800 active:to-orange-700 transition-all shadow-lg hover:shadow-2xl active:shadow-md relative overflow-hidden"
                 onMouseEnter={handleBtnHover}
               >

@@ -1,4 +1,4 @@
-import { ShoppingCart, Clock, MapPin, CheckCircle, Users, Star, Heart, Calendar } from 'lucide-react';
+import { ShoppingCart, Clock, MapPin, CheckCircle, Users, Heart, Calendar } from 'lucide-react';
 
 export const perfectForItems = [
   { emoji: '❤️', title: 'Date Nights', desc: 'Romantic dinners at home without the cleanup' },

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import HeroSection from '../components/sections/HeroSection';
 import AboutBrand from '../components/sections/AboutBrand';
 import Experience from '../components/sections/Experience';
@@ -35,6 +36,12 @@ export default function Home() {
 
   return (
     <>
+      <Helmet>
+        <title>Eats by Michelle — Halifax Home Cook</title>
+        <meta name="description" content="Chef-quality meal prep and event catering in Halifax, NS. Seasoned, satisfying, made with care." />
+        <meta property="og:title" content="Eats by Michelle — Halifax Home Cook" />
+        <meta property="og:description" content="Chef-quality meal prep and event catering in Halifax, NS." />
+      </Helmet>
       <HeroSection initialDelay={heroDelay} />
       <AboutBrand />
       <Experience />

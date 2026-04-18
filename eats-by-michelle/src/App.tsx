@@ -7,6 +7,7 @@ import ScrollToTop from './components/ui/ScrollToTop';
 import Home from './pages/Home';
 import MealPrep from './pages/MealPrep';
 import EventCatering from './pages/EventCatering';
+import Book from './pages/Book';
 import SplashScreen from './components/mobile/SplashScreen';
 import PageTransition from './components/mobile/PageTransition';
 import BottomNav from './components/mobile/BottomNav';
@@ -36,6 +37,11 @@ function AppContent() {
             <Route path="/event-catering" element={
               <PageTransition>
                 <EventCatering />
+              </PageTransition>
+            } />
+            <Route path="/book" element={
+              <PageTransition>
+                <Book />
               </PageTransition>
             } />
           </Routes>

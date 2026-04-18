@@ -1,18 +1,15 @@
 import { useState, useEffect } from 'react';
-import { motion, useScroll, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { motion, useScroll } from 'framer-motion';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import logo from '../../assets/Logo élégant de Eats by Michelle.png';
 
 export default function Header() {
   const { scrollYProgress } = useScroll();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
+  const navigate = useNavigate();
+  const location = useLocation();
   // Calculate delay for initial header reveal based on session
-  // DEV MODE: Force delay for testing
-  // const isInitialSession = typeof sessionStorage !== 'undefined' && !sessionStorage.getItem('splashShown');
-  const isInitialSession = true;
+  const isInitialSession = typeof sessionStorage !== 'undefined' && !sessionStorage.getItem('splashShown');
   // Delay: Splash wait (2.8s) + slight buffer if splash is actually showing
   const headerDelay = isInitialSession ? 3 : 0;
 
@@ -24,14 +21,6 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   
-  const handleNavClick = () => {
-    setMobileMenuOpen(false);
-    // Scroll to top when navigating
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }, 100);
-  };
-
   return (
     <>
       {/* Progress bar */}
@@ -77,15 +66,24 @@ export default function Header() {
               <Link to="/event-catering" className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors font-medium">
                 Event Catering
               </Link>
-              <Link to="/#gallery" className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors font-medium">
+              <button
+                onClick={() => {
+                  if (location.pathname === '/') {
+                    document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    navigate('/#gallery');
+                  }
+                }}
+                className="text-sm text-neutral-600 hover:text-neutral-900 transition-colors font-medium"
+              >
                 Gallery
-              </Link>
-              <a 
-                href="#booking" 
+              </button>
+              <Link
+                to="/book"
                 className="px-4 lg:px-6 py-2.5 bg-gradient-to-r from-orange-600 to-orange-500 text-white text-sm font-medium rounded-full hover:from-orange-700 hover:to-orange-600 transition-all shadow-sm"
               >
                 Book Now
-              </a>
+              </Link>
             </nav>
             
             {/* Mobile Placeholder (keep logo centered/balanced if needed, or just let it be) */}

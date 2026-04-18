@@ -6,10 +6,8 @@ import logo from '../../assets/Logo élégant de Eats by Michelle.png';
 export default function SplashScreen() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [shouldRender, setShouldRender] = useState(() => {
-    // DEV MODE: Always show splash screen for testing
-    // const hasShown = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('splashShown') : null;
-    // return !hasShown;
-    return true;
+    const hasShown = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('splashShown') : null;
+    return !hasShown;
   });
 
   useGSAP(() => {

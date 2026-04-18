@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -129,6 +130,12 @@ export default function MealPrep() {
 
   return (
     <div ref={containerRef}>
+      <Helmet>
+        <title>Meal Prep — Eats by Michelle</title>
+        <meta name="description" content="Weekly meal prep in Halifax. Pick your plan, customize your meals, and get chef-quality food delivered fresh." />
+        <meta property="og:title" content="Meal Prep — Eats by Michelle" />
+        <meta property="og:description" content="Weekly meal prep in Halifax. Pick your plan, customize your meals, and get chef-quality food delivered fresh." />
+      </Helmet>
       {/* Hero Section */}
       <section className="hero-section relative pt-32 pb-20 px-6 bg-gradient-to-br from-orange-50 to-amber-50 overflow-hidden">
         <div className="absolute inset-0 opacity-5 pointer-events-none">
@@ -185,7 +192,7 @@ export default function MealPrep() {
                 desc: 'Fresh, prepped meals delivered and ready to heat + eat',
                 emoji: '✨'
               },
-            ].map((item, index) => (
+            ].map((item) => (
               <div
                 key={item.step}
                 className="step-item text-center"
