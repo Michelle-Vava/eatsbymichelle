@@ -1,31 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    
-    <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#ea580c" />
-    <meta name="description" content="Premium home cooking services in Halifax. Chef-quality meals for your week, events, and special moments. Seasoned, satisfying, made with care." />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Eats by Michelle" />
-    
-    <!-- Apple Touch Icons -->
+    <!-- Enables scroll-reveal styles before first paint; un-hides everything if the app script never loads. -->
+    <script>(function(r){r.classList.add('js');setTimeout(function(){if(!r.classList.contains('motion-ready'))r.classList.remove('js')},4000)})(document.documentElement)</script>
+    <title>Eats by Michelle | Comfort food, elevated | Halifax home cooking</title>
+    <meta name="description" content="Globally inspired comfort food from a Halifax home cook. Weekly meal prep and event catering return in 2027. Oxtail and jollof, beef biryani, Moroccan brisket and more." />
+    <link rel="canonical" href="https://eatsbymichelle.com/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    
-    <!-- Open Graph / Social Media -->
+    <meta name="theme-color" content="#0b0b0b" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Eats by Michelle - Home Cook Halifax" />
-    <meta property="og:description" content="Chef-quality meals for your week, events, and special moments. Premium home cooking services in Halifax." />
-    <meta property="og:image" content="/social-preview.jpg" />
-    <meta property="og:url" content="https://eatsbymichelle.com" />
-    
-    <title>Eats by Michelle - Home Cook Halifax</title>
+    <meta property="og:site_name" content="Eats by Michelle" />
+    <meta property="og:title" content="Eats by Michelle | Comfort food, elevated" />
+    <meta property="og:description" content="Globally inspired comfort food from a Halifax home cook. Weekly meal prep and catering return in 2027." />
+    <meta property="og:image" content="https://eatsbymichelle.com/social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Eats by Michelle logo with the words Comfort food, elevated" />
+    <meta property="og:url" content="https://eatsbymichelle.com/" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Eats by Michelle",
+        "slogan": "Made with love",
+        "description": "Globally inspired home cooking in Halifax: Caribbean, African, Mediterranean and Asian comfort food. Weekly meal prep and catering return in 2027.",
+        "url": "https://eatsbymichelle.com/",
+        "image": "https://eatsbymichelle.com/social-preview.jpg",
+        "logo": "https://eatsbymichelle.com/icon-512.png",
+        "telephone": "+1-902-318-8172",
+        "address": { "@type": "PostalAddress", "addressLocality": "Halifax", "addressRegion": "NS", "addressCountry": "CA" },
+        "areaServed": { "@type": "City", "name": "Halifax" },
+        "servesCuisine": ["Caribbean", "African", "Mediterranean", "Asian"],
+        "paymentAccepted": "Cash, E-transfer",
+        "currenciesAccepted": "CAD",
+        "sameAs": ["https://www.instagram.com/eats.bymichelle/"]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
